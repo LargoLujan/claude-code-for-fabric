@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "tmp_clean_loans",
+    "description": "Example: cleans invented library loans"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82f824c0-43e1-55d9-a6d3-342c0d24488c"
+  }
+}

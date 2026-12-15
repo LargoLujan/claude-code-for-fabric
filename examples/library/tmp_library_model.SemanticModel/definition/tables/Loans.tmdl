@@ -1,0 +1,28 @@
+table Loans
+
+	/// Number of loans
+	measure 'Total Loans' = COUNTROWS(Loans)
+		formatString: #,0
+
+	column LoanId
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: LoanId
+
+	column Branch
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Branch
+
+	column IsLate
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IsLate
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [LoanId = Int64.Type, Branch = text, IsLate = logical], {{1, "North", true}, {2, "North", false}, {3, "South", true}, {4, "South", false}, {5, "South", false}})
+				in
+				    Source

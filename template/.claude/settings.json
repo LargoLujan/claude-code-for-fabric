@@ -49,7 +49,9 @@
       "PowerShell(fab job start *)",
       "PowerShell(fab api *)",
       "PowerShell(git push *)",
-      "PowerShell(python scripts/cleanup.py *)"
+      "PowerShell(python scripts/cleanup.py *)",
+      "Bash(python scripts/dax.py *)",
+      "PowerShell(python scripts/dax.py *)"
     ],
     "deny": [
       "Bash(git push --force *)",

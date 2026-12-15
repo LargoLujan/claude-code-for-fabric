@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "tmp_run_loans",
+    "description": "Example: runs the notebook and always closes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e2e590e1-57c0-57d8-93e1-ba43cc664113"
+  }
+}

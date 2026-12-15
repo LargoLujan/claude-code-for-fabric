@@ -1,0 +1,50 @@
+{
+  "properties": {
+    "parameters": {
+      "day": {
+        "type": "string",
+        "defaultValue": "2026-11-30"
+      }
+    },
+    "activities": [
+      {
+        "name": "Clean loans",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:20:00",
+          "retry": 0
+        },
+        "typeProperties": {
+          "notebookId": "82f824c0-43e1-55d9-a6d3-342c0d24488c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "day": {
+              "value": {
+                "value": "@pipeline().parameters.day",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Close run",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "Clean loans",
+            "dependencyConditions": [
+              "Completed",
+              "Skipped"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 1
+        }
+      }
+    ]
+  }
+}
