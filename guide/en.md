@@ -69,7 +69,7 @@ my-fabric-project
 ├─ CLAUDE.md              rules Claude reads in every session
 ├─ fabric.config.json     your two workspaces
 ├─ fabric/                your items, in Fabric's Git format
-├─ scripts/               doctor, check, dax, cleanup, deploy
+├─ scripts/               doctor, check, new notebook, dax, cleanup, deploy
 ├─ .claude/settings.json  what Claude may run, must ask for, or cannot run
 ├─ .claude/hooks/         the guard for production
 ├─ .claude/skills/        the commands of step 7
@@ -194,6 +194,12 @@ I tried each of these in a real workspace. Fabric accepted all of them when they
 
 You do not need to remember them. `scripts/fabric_check.py` finds all eight, works without a connection, and runs on every pull request.
 
+The first one needs a little help. In my test, Claude knew the rule, tried three times and could not write that final space with its editing tools. This command adds it, and `/new-notebook` already runs it for you:
+
+```powershell
+python scripts/fabric_check.py fabric --fix
+```
+
 ## 9. Clean up and spend less
 
 **In Fabric.** Everything temporary starts with `tmp_`. At the end of the day, type `/cleanup`, or run it yourself. The first command only lists.
@@ -236,6 +242,10 @@ Values that change between workspaces, such as a lakehouse id, go in `fabric/par
 
 ## What has been tested
 
-Every step with a command was run in December 2026 on Windows 11, with Claude Code in VS Code and in the terminal, Fabric CLI 1.6.1 and `fabric-cicd` 1.3.0, in a real Fabric workspace. Not tested yet: macOS, Linux, and the production workflow of step 10. If something fails for you, open an issue with the command and the message, without company data.
+I followed steps 2 to 9 in December 2026 in a real Fabric workspace, on Windows 11, with Fabric CLI 1.6.1 and `fabric-cicd` 1.3.0. The Claude commands were tested in terminal sessions.
+
+Not tested yet: installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of `/ship`, and the production workflow of step 10.
+
+If something fails for you, open an issue with the command and the message, without company data.
 
 This is an independent project. It is not affiliated with Microsoft or Anthropic.
