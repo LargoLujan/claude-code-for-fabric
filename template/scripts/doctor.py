@@ -54,7 +54,8 @@ except Exception as error:
     config, names = {}, ["", ""]
     report(False, "fabric.config.json can be read", f"{type(error).__name__}: {error}")
 report(all(names) and names[0] != names[1] and not any(name.startswith("Library_") for name in names), "fabric.config.json has your two workspaces", "Replace Library_Dev and Library_Prod with your own names.")
-report(bool((config.get("production") or {}).get("id")), "fabric.config.json has the production workspace id", "Copy it from the address bar after /groups/. Without it, a call that uses the id gets past the guard.")
+if not (config.get("production") or {}).get("id"):
+    print("  NOTE fabric.config.json has no production workspace id\n         Copy it from the address bar after /groups/. Without it, a call that uses the id gets past the guard.")
 rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
 report(len(rules.splitlines()) <= 200, f"CLAUDE.md is short ({len(rules.splitlines())} lines)", "Keep it under 200 lines: it is read again in every step.")
 report((ROOT / ".git").exists(), "The project is a Git repository", "git init -b main")

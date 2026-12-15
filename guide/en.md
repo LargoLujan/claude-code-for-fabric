@@ -52,7 +52,7 @@ git init -b main
 code .
 ```
 
-Open `fabric.config.json` and write your own workspaces. The id is in the address bar of Fabric, after `/groups/`.
+Open `fabric.config.json` and write your own workspaces. The id is in the address bar of Fabric, after `/groups/`. If you have no production workspace yet, write the name it will have and leave the id empty.
 
 ```json
 {
@@ -146,10 +146,10 @@ It should find that the pipeline would not start, and wait for you to choose wha
 Ask the example model a question:
 
 ```powershell
-python scripts/dax.py "tmp_library_model" "EVALUATE ROW(""Loans"", [Total Loans])" --refresh
+python scripts/dax.py "tmp_library_model" "EVALUATE { [Total Loans] }" --refresh
 ```
 
-It answers `Loans: 5`. Now ask Claude for a new measure:
+It answers `Value: 5`. Now ask Claude for a new measure:
 
 ```text
 /new-measure Late rate: share of loans returned after the due date, in the library model
@@ -179,7 +179,7 @@ It is done when the test run gives the same total as the source without cancelle
 
 ## 8. Mistakes Fabric does not warn you about
 
-I imported each of these into a real workspace. Except for the table and the `Succeeded` case, Fabric said everything was fine.
+I tried each of these in a real workspace. Fabric accepted all of them when they were imported. The damage shows up later, or nobody notices it.
 
 | What is written | What Fabric does | Write this instead |
 |---|---|---|
