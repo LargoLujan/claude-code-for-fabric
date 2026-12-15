@@ -1,0 +1,5 @@
+{
+  "development": { "workspace": "Library_Dev", "id": "" },
+  "production": { "workspace": "Library_Prod", "id": "" },
+  "test_prefix": "tmp_"
+}
