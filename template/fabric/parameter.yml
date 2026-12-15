@@ -1,0 +1,6 @@
+# Values that differ between workspaces. fabric-cicd replaces them while it publishes; the files in Git do not change.
+# Docs: https://microsoft.github.io/fabric-cicd/
+find_replace:
+  - find_value: "00000000-0000-0000-0000-000000000001"      # id used in development, for example a lakehouse
+    replace_value:
+      production: "00000000-0000-0000-0000-000000000002"    # the matching id in production
