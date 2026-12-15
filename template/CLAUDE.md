@@ -14,8 +14,7 @@ Microsoft Fabric items live in `fabric/`, in the format Fabric's Git integration
 ## Fabric rules that are easy to break
 - In a `# MARKDOWN` cell every line starts with `# `. An empty line is `# ` (hash and one space), never a lone `#`.
 - To create a Delta table by path, check first with `DeltaTable.isDeltaTable(spark, path)`. ``CREATE TABLE IF NOT EXISTS delta.`path` `` fails on the second run when the notebook has no default lakehouse.
-- An activity that must always run depends on the previous one with `["Completed", "Skipped"]`. Never put `Succeeded` and `Completed` together: the pipeline does not start.
-- A value a pipeline passes to a notebook only arrives if a `# PARAMETERS CELL` defines it.
+- `scripts/fabric_check.py` knows the other common mistakes. Trust its message over your memory.
 
 ## Saving context
 - Read the part of a file you need, not the whole file. Ask for counts and schemas before rows.
