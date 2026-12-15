@@ -1,6 +1,7 @@
 """Find mistakes in Fabric items saved in Git format. No connection and no extra packages needed.
 
-Usage: python scripts/fabric_check.py [folder]     (default: fabric)
+Usage: python scripts/fabric_check.py [folder] [--fix]     (default folder: fabric)
+--fix adds the missing space to empty markdown lines. Everything else is for you to decide.
 Exit code 1 if it finds a problem. Lines that start with "note:" are advice and do not fail the check.
 """
 import json
@@ -49,6 +50,17 @@ def check_notebook(text):
     for n, line in enumerate(lines, 1):
         if not has_lakehouse and not line.lstrip().startswith("# ") and re.search(r"CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+delta\s*\.", line, re.I):
             yield n, "CREATE TABLE IF NOT EXISTS delta.`path` fails on the second run without a default lakehouse: check DeltaTable.isDeltaTable first"
+
+
+def fix_notebook(text):
+    """Turn every lone '#' inside a markdown cell into '# '. Editors and tools often strip that space."""
+    lines, kind = text.split("\n"), None
+    for n, line in enumerate(lines):
+        marker = MARKER.match(line)
+        kind = marker.group(1) if marker else kind
+        if kind == "MARKDOWN" and line == "#":
+            lines[n] = "# "
+    return "\n".join(lines)
 
 
 def activities(node):
@@ -122,9 +134,17 @@ def check(root):
 
 
 if __name__ == "__main__":
-    folder = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "fabric")
+    words = [word for word in sys.argv[1:] if word != "--fix"]
+    folder = pathlib.Path(words[0] if words else "fabric")
     if not folder.is_dir():
         sys.exit(f"Folder not found: {folder}")
+    if "--fix" in sys.argv:
+        for path in sorted(folder.rglob("notebook-content.py")):
+            old = path.read_bytes().decode("utf-8")
+            new = fix_notebook(old.replace("\r\n", "\n"))
+            if new != old.replace("\r\n", "\n"):
+                path.write_bytes((new.replace("\n", "\r\n") if "\r\n" in old else new).encode("utf-8"))
+                print("fixed", path.as_posix())
     result = check(folder)
     for path, line, message in result:
         print(f"{path.as_posix()}:{line}: {message}")
