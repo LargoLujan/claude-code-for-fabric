@@ -2,20 +2,86 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
-      "Bash(fab ls *)", "Bash(fab get *)", "Bash(fab exists *)", "Bash(fab desc *)", "Bash(fab find *)", "Bash(fab job run-list *)", "Bash(fab job run-status *)",
-      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(python scripts/doctor.py *)", "Bash(python scripts/fabric_check.py *)"
+      "Bash(fab ls *)",
+      "Bash(fab get *)",
+      "Bash(fab exists *)",
+      "Bash(fab desc *)",
+      "Bash(fab find *)",
+      "Bash(fab job run-list *)",
+      "Bash(fab job run-status *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(python scripts/doctor.py *)",
+      "Bash(python scripts/fabric_check.py *)",
+      "PowerShell(fab ls *)",
+      "PowerShell(fab get *)",
+      "PowerShell(fab exists *)",
+      "PowerShell(fab desc *)",
+      "PowerShell(fab find *)",
+      "PowerShell(fab job run-list *)",
+      "PowerShell(fab job run-status *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "PowerShell(python scripts/doctor.py *)",
+      "PowerShell(python scripts/fabric_check.py *)"
     ],
     "ask": [
-      "Bash(fab import *)", "Bash(fab set *)", "Bash(fab rm *)", "Bash(fab del *)", "Bash(fab mv *)", "Bash(fab cp *)", "Bash(fab job run *)", "Bash(fab job start *)", "Bash(fab api *)",
-      "Bash(git push *)", "Bash(python scripts/cleanup.py *)"
+      "Bash(fab import *)",
+      "Bash(fab set *)",
+      "Bash(fab rm *)",
+      "Bash(fab del *)",
+      "Bash(fab mv *)",
+      "Bash(fab cp *)",
+      "Bash(fab job run *)",
+      "Bash(fab job start *)",
+      "Bash(fab api *)",
+      "Bash(git push *)",
+      "Bash(python scripts/cleanup.py *)",
+      "PowerShell(fab import *)",
+      "PowerShell(fab set *)",
+      "PowerShell(fab rm *)",
+      "PowerShell(fab del *)",
+      "PowerShell(fab mv *)",
+      "PowerShell(fab cp *)",
+      "PowerShell(fab job run *)",
+      "PowerShell(fab job start *)",
+      "PowerShell(fab api *)",
+      "PowerShell(git push *)",
+      "PowerShell(python scripts/cleanup.py *)"
     ],
     "deny": [
-      "Read(./.env)", "Read(./.env.*)", "Bash(git push --force *)", "Bash(fab auth *)", "Bash(fab acl *)", "Bash(python scripts/deploy.py *)", "Edit(./.claude/hooks/**)", "Edit(./.claude/settings.json)", "Edit(./fabric.config.json)"
+      "Bash(git push --force *)",
+      "Bash(fab auth *)",
+      "Bash(fab acl *)",
+      "Bash(python scripts/deploy.py *)",
+      "PowerShell(git push --force *)",
+      "PowerShell(fab auth *)",
+      "PowerShell(fab acl *)",
+      "PowerShell(python scripts/deploy.py *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.claude/hooks/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./fabric.config.json)"
     ]
   },
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Bash|PowerShell|mcp__.*", "hooks": [ { "type": "command", "command": "python", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py"], "timeout": 20 } ] }
+      {
+        "matcher": "Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
     ]
   }
 }

@@ -39,6 +39,9 @@ def only_reads(part):
     if program != "fab" or len(words) < 2:
         return False
     verb = words[1].lower()
+    if verb == "export":  # reading from production is fine, writing the copy into it is not
+        target = re.search(r"(?:-o|--output)[ =]+[\"']?(\S+)", part)
+        return not (target and ".workspace" in target.group(1).lower())
     if verb == "job":
         return len(words) > 2 and words[2].lower() in READ_JOB
     if verb == "table":
@@ -51,6 +54,8 @@ def only_reads(part):
 
 def reason_to_block(tool, tool_input, names):
     text = json.dumps(tool_input, ensure_ascii=False).lower()
+    if re.search(r"deploy\.py\W+production", text):
+        return "Blocked: production is published only from the deployment workflow in GitHub Actions."
     if not any(name in text for name in names):
         return None
     if tool.startswith("mcp__"):

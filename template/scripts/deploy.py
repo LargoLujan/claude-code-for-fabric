@@ -4,17 +4,20 @@ Usage: python scripts/deploy.py development|production
 Sign in first: `az login` on your machine, or azure/login in GitHub Actions.
 """
 import json
+import os
 import pathlib
 import sys
-
-from azure.identity import AzureCliCredential
-from fabric_cicd import FabricWorkspace, publish_all_items
 
 root = pathlib.Path(__file__).resolve().parents[1]
 environment = sys.argv[1] if len(sys.argv) == 2 else ""
 config = json.loads((root / "fabric.config.json").read_text(encoding="utf-8-sig"))
 if environment not in ("development", "production"):
     sys.exit(__doc__)
+if environment == "production" and os.environ.get("GITHUB_ACTIONS") != "true":
+    sys.exit("Production is published only from the deployment workflow in GitHub Actions.")
+
+from azure.identity import AzureCliCredential  # imported here so the checks above need no packages
+from fabric_cicd import FabricWorkspace, publish_all_items
 
 target = FabricWorkspace(
     workspace_name=config[environment]["workspace"],

@@ -1,7 +1,7 @@
 """Find mistakes in Fabric items saved in Git format. No connection and no extra packages needed.
 
 Usage: python scripts/fabric_check.py [folder]     (default: fabric)
-Exit code 1 if it finds something.
+Exit code 1 if it finds a problem. Lines that start with "note:" are advice and do not fail the check.
 """
 import json
 import pathlib
@@ -32,7 +32,7 @@ def check_notebook(text):
         while start + 1 + blank < end and lines[start + 1 + blank] == "":
             blank += 1
         if lines[start - 1] != "":
-            yield start + 1, f"leave a blank line before '# {kind}': Fabric joins it to the block above"
+            yield start + 1, f"leave a blank line before '# {kind}': Fabric cuts the last character of the block above"
         if blank == 0:
             yield start + 2, f"leave a blank line after '# {kind}': Fabric joins the cell to its neighbour and can comment out code"
         elif position == 0 and blank > 1:
@@ -42,13 +42,12 @@ def check_notebook(text):
                 if lines[n] == "#":
                     yield n + 1, "an empty line in a markdown cell is '# ' (hash and one space): a lone '#' joins two paragraphs"
                 elif lines[n].startswith("# MARKDOWN "):
-                    yield n + 1, "markdown lines start with '# ', not with '# MARKDOWN '"
+                    yield n + 1, "markdown lines start with '# ', not with '# MARKDOWN ': the word MARKDOWN would show up in the text"
                 elif lines[n] and not lines[n].startswith("#"):
-                    yield n + 1, "this line is inside a markdown cell but does not start with '# '"
+                    yield n + 1, "markdown lines start with '# ': Fabric cuts the first two characters of this one"
+    has_lakehouse = re.search(r'"default_lakehouse":\s*"[^"]+"', text)
     for n, line in enumerate(lines, 1):
-        if line.startswith("%%"):
-            yield n, "comment cell magics in Git format: start every line of the cell with '# MAGIC '"
-        if not line.lstrip().startswith("# ") and re.search(r"CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+delta\s*\.", line, re.I):
+        if not has_lakehouse and not line.lstrip().startswith("# ") and re.search(r"CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+delta\s*\.", line, re.I):
             yield n, "CREATE TABLE IF NOT EXISTS delta.`path` fails on the second run without a default lakehouse: check DeltaTable.isDeltaTable first"
 
 
@@ -75,7 +74,7 @@ def check_pipeline(text):
             elif ("Completed" in on or {"Succeeded", "Failed"} <= on) and "Skipped" not in on:
                 earlier = (found.get(previous) or {}).get("dependsOn") or []
                 if any(set(step.get("dependencyConditions") or []) <= {"Succeeded"} for step in earlier):
-                    yield where, f"'{name}' will not run when '{previous}' is skipped. If it must always run, add Skipped"
+                    yield where, f"note: '{name}' will not run when '{previous}' is skipped. If it must always run, add Skipped"
     declared = (definition.get("properties") or {}).get("libraryVariables") or {}
     for alias in sorted(set(re.findall(r"pipeline\(\)\.libraryVariables\.(\w+)", text))):
         if not {"type", "variableName", "libraryName"} <= set(declared.get(alias) or {}):
@@ -129,5 +128,6 @@ if __name__ == "__main__":
     result = check(folder)
     for path, line, message in result:
         print(f"{path.as_posix()}:{line}: {message}")
-    print(f"{len(result)} problems found" if result else "No problems found")
-    sys.exit(1 if result else 0)
+    problems = [message for _, _, message in result if not message.startswith("note:")]
+    print(f"{len(problems)} problems found" if problems else "No problems found")
+    sys.exit(1 if problems else 0)

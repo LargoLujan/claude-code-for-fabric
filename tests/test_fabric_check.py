@@ -7,11 +7,12 @@ GOOD = f"# Fabric notebook source\n\n{META}\n# MARKDOWN {S}\n\n# # Title\n# \n# 
 says = lambda text: " | ".join(message for _, message in fc.check_notebook(text))
 
 def test_good_notebook(): assert says(GOOD) == ""
+def test_bare_magic_is_fine(): assert says(GOOD.replace("x = 1", "%%sql\nSELECT 1")) == ""  # Fabric adds "# MAGIC" itself
 
 @pytest.mark.parametrize("old, new, expected", [
-    ("# \n# Text", "#\n# Text", "lone '#'"), ("# # Title", "# MARKDOWN # Title", "not with '# MARKDOWN '"), ("# Text", "Text", "does not start with"),
+    ("# \n# Text", "#\n# Text", "lone '#'"), ("# # Title", "# MARKDOWN # Title", "not with '# MARKDOWN '"), ("# Text", "Text", "first two characters"),
     (f"# CELL {S}\n\nx", f"# CELL {S}\nx", "blank line after '# CELL'"), (f"source\n\n# METADATA {S}\n\n", f"source\n\n# METADATA {S}\n\n\n", "exactly one"),
-    ("x = 1", "%%sql\nSELECT 1", "# MAGIC"), ("x = 1", 'spark.sql(f"CREATE TABLE IF NOT EXISTS delta.`{path}` (id INT)")', "second run"), ("# Fabric notebook source", "print(1)", "not a Fabric notebook")])
+    ("x = 1", 'spark.sql(f"CREATE TABLE IF NOT EXISTS delta.`{path}` (id INT)")', "second run"), ("# Fabric notebook source", "print(1)", "not a Fabric notebook")])
 def test_bad_notebook(old, new, expected): assert old in GOOD and expected in says(GOOD.replace(old, new, 1))
 
 def pipeline(conditions, extra=None):
@@ -31,3 +32,8 @@ def project(tmp_path, cell):
 def test_parameters(tmp_path): assert project(tmp_path, "PARAMETERS CELL") == []
 def test_parameters_missing(tmp_path): assert "drops the value" in str(project(tmp_path, "CELL"))
 def test_broken_json(tmp_path): (tmp_path / "pipeline-content.json").write_text("{"); assert "not valid JSON" in str(fc.check(tmp_path))
+def test_table_by_path_is_fine_with_a_default_lakehouse():
+    text = GOOD.replace("x = 1", 'spark.sql(f"CREATE TABLE IF NOT EXISTS delta.`{path}` (id INT)")').replace("# META {}", '# META {"dependencies": {"lakehouse": {"default_lakehouse": "a1"}}}', 1); assert says(text) == ""
+def test_notes_do_not_fail(tmp_path):
+    import subprocess, sys
+    (tmp_path / "pipeline-content.json").write_text(pipeline(["Completed"])); run = subprocess.run([sys.executable, fc.__file__, str(tmp_path)], capture_output=True, text=True); assert run.returncode == 0 and "note:" in run.stdout
