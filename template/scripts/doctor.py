@@ -2,6 +2,7 @@
 
 Usage: python scripts/doctor.py
 """
+import importlib.util
 import json
 import pathlib
 import re
@@ -36,6 +37,7 @@ report(run("python", "--version")[0] == 0, "'python' works in the terminal", "Th
 for name, command, fix in (("Git", ("git", "--version"), "https://git-scm.com/downloads"), ("Claude Code", ("claude", "--version"), "https://code.claude.com/docs/en/setup"),
                            ("Fabric CLI", ("fab", "--version"), "pip install ms-fabric-cli"), ("Azure CLI", ("az", "--version"), "https://learn.microsoft.com/cli/azure/install-azure-cli")):
     report(run(*command)[0] == 0, name, f"Install it: {fix}")
+report(all(importlib.util.find_spec(name) for name in ("fabric_cicd", "azure")), "Python packages to deploy", "pip install fabric-cicd azure-identity")
 code, extensions = run("code", "--list-extensions")
 for extension in ("anthropic.claude-code", "fabric.vscode-fabric"):
     report(extension in extensions.lower(), f"VS Code extension {extension}", f"code --install-extension {extension}")

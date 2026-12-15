@@ -7,6 +7,7 @@ Microsoft Fabric items live in `fabric/`, in the format Fabric's Git integration
 - Before writing to Fabric, say which item you will create or change and in which workspace.
 - Use `fab` (Fabric CLI) to talk to Fabric. `fab <command> --help` is the reference; do not guess flags.
 - Notebooks in Git format need `--format .py` in both `fab import` and `fab export`. Without it the import fails.
+- Pipelines point to notebooks by the `logicalId` in their `.platform` file, with an all-zero workspace id. That is correct: `fabric-cicd` fills in the real ids when it publishes.
 - Give every temporary item the prefix `tmp_` so `/cleanup` can find it.
 - After editing anything under `fabric/`, run `python scripts/fabric_check.py fabric` and fix what it reports.
 - If you could not run or load something, say so. Do not report it as tested.
