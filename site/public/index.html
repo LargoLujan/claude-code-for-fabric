@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code for Microsoft Fabric, step by step</title>
+<meta name="description" content="Set up VS Code so Claude can build, test and clean up Fabric items in your development workspace, with production protected against accidents. For data engineers and data analysts.">
+<meta property="og:title" content="Claude Code for Microsoft Fabric, step by step">
+<meta property="og:description" content="Set up VS Code so Claude can build, test and clean up Fabric items in your development workspace, with production protected against accidents. For data engineers and data analysts.">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero"><div class="row">
+<div><p class="top"><a href="https://github.com/LargoLujan/claude-code-for-fabric">GitHub</a><a href="es/index.html" lang="es">Español</a></p>
+<h1>Claude Code for Microsoft Fabric, step by step</h1><p class="intro">Set up VS Code so Claude can build, test and clean up Fabric items in your development workspace, with production protected against accidents. For data engineers and data analysts.</p>
+<p class="go"><a class="main" href="#step-1">Start with step 1</a><a href="https://github.com/LargoLujan/claude-code-for-fabric">See the code</a></p></div>
+<figure><svg viewBox="0 0 480 500" role="img" aria-label="Claude changes the development workspace, asking first. Three locks, rules, permissions and a guard, keep it out of production, which only changes after a person reviews the work.">
+<rect x="16" y="16" width="196" height="92" rx="4" class="p"/><text x="34" y="56" class="b">Claude</text><text x="34" y="84" class="t">asks you first</text>
+<path d="M212 62h52m-12-9 12 9-12 9" class="l"/>
+<rect x="276" y="16" width="188" height="176" rx="4" class="v"/><text x="292" y="47" class="t">Development</text><path d="M288 116h164M288 176h164" class="s t"/><rect x="292" y="74" width="12" height="40" fill="#111"/><rect x="307" y="80" width="17" height="34" fill="#00a86b"/><rect x="327" y="70" width="10" height="44" fill="#ffd6e0"/><rect x="340" y="84" width="14" height="30" fill="#111"/><rect x="357" y="76" width="20" height="38" fill="#00a86b"/><rect x="380" y="72" width="12" height="42" fill="#ffd6e0"/><rect x="395" y="74" width="17" height="40" fill="#111"/><rect x="415" y="80" width="10" height="34" fill="#00a86b"/><rect x="428" y="70" width="14" height="44" fill="#ffd6e0"/><rect x="292" y="134" width="12" height="40" fill="#00a86b"/><rect x="307" y="140" width="17" height="34" fill="#111"/><rect x="327" y="130" width="10" height="44" fill="#ffd6e0"/><rect x="340" y="144" width="14" height="30" fill="#00a86b"/><rect x="357" y="136" width="20" height="38" fill="#111"/>
+<path d="M114 108v34" class="l"/><rect x="16" y="142" width="196" height="46" rx="4" class="k"/><path d="M34 164v-5a7 7 0 0 1 14 0v5" class="o"/><rect x="31" y="163" width="20" height="15" rx="2" class="p"/><text x="64" y="172" class="w">Rules</text><rect x="16" y="198" width="196" height="46" rx="4" class="k"/><path d="M34 220v-5a7 7 0 0 1 14 0v5" class="o"/><rect x="31" y="219" width="20" height="15" rx="2" class="p"/><text x="64" y="228" class="w">Permissions</text><rect x="16" y="254" width="196" height="46" rx="4" class="k"/><path d="M34 276v-5a7 7 0 0 1 14 0v5" class="o"/><rect x="31" y="275" width="20" height="15" rx="2" class="p"/><text x="64" y="284" class="w">Guard</text>
+<path d="M114 300v96h96" class="l d"/><path d="m222 384 24 24m0-24-24 24" class="l"/>
+<path d="M370 192v104m-9-12 9 12 9-12" class="l"/><rect x="310" y="222" width="120" height="38" rx="19" class="p"/><text x="370" y="247" text-anchor="middle" class="t">Review</text>
+<rect x="276" y="308" width="188" height="176" rx="4" class="k"/><text x="292" y="339" class="w">Production</text><path d="M288 408h164M288 468h164" class="s w"/><rect x="292" y="366" width="12" height="40" fill="#fff"/><rect x="307" y="372" width="17" height="34" fill="#ffd6e0"/><rect x="327" y="362" width="10" height="44" fill="#00a86b"/><rect x="340" y="376" width="14" height="30" fill="#fff"/><rect x="357" y="368" width="20" height="38" fill="#ffd6e0"/><rect x="380" y="364" width="12" height="42" fill="#00a86b"/><rect x="395" y="366" width="17" height="40" fill="#fff"/><rect x="415" y="372" width="10" height="34" fill="#ffd6e0"/><rect x="428" y="362" width="14" height="44" fill="#00a86b"/><rect x="292" y="426" width="12" height="40" fill="#ffd6e0"/><rect x="307" y="432" width="17" height="34" fill="#fff"/><rect x="327" y="422" width="10" height="44" fill="#00a86b"/><rect x="340" y="436" width="14" height="30" fill="#ffd6e0"/><rect x="357" y="428" width="20" height="38" fill="#fff"/><rect x="380" y="424" width="12" height="42" fill="#00a86b"/><rect x="395" y="426" width="17" height="40" fill="#ffd6e0"/><rect x="415" y="432" width="10" height="34" fill="#fff"/><rect x="428" y="422" width="14" height="44" fill="#00a86b"/>
+</svg></figure></div></header>
+<nav class="scroll" aria-label="Steps"><a href="#part-0">Before you start</a><a href="#step-1">1 · Install the tools</a><a href="#step-2">2 · Create your project</a><a href="#step-3">3 · Sign in and check everything</a><a href="#step-4">4 · Know your three locks</a><a href="#step-5">5 · First run for engineers</a><a href="#step-6">6 · First measure for analysts</a><a href="#step-7">7 · Your daily commands</a><a href="#step-8">8 · Mistakes Fabric does not warn you about</a><a href="#step-9">9 · Clean up and spend less</a><a href="#step-10">10 · Review and deploy</a><a href="#part-11">When something fails</a><a href="#part-12">What has been tested</a></nav>
+<main><section id="part-0" class="band"><div class="row"><h2><span>Before you start</span></h2><div class="text"><p>You need:</p>
+<ul>
+<li>A Fabric workspace <strong>for development</strong>, on a capacity, where you are Contributor or higher.</li>
+<li>A paid Claude plan or a Claude Console account. The free plan does not include Claude Code.</li>
+<li>Permission from your company. Claude sends the files it reads and the output of its commands to the model. Check your <a href="https://code.claude.com/docs/en/data-usage">data terms</a> first, and work with test data until you have a clear yes.</li>
+</ul>
+<p>One more thing, and it is the most important one on this page: <strong>ask for the Viewer role in production</strong>. A Viewer can read items but cannot change or run them. Everything else here is an extra lock on top of that one.</p></div></div></section><section id="step-1" class="band"><div class="row"><h2><b>1</b><span>Install the tools</span></h2><div class="text"><p>In PowerShell on Windows:</p>
+<pre><code class="language-powershell">winget install Microsoft.VisualStudioCode
+winget install Git.Git
+winget install Python.Python.3.12
+winget install Microsoft.AzureCLI
+irm https://claude.ai/install.ps1 | iex
+</code></pre>
+<p>Close the terminal, open a new one, and add the Python packages and the two extensions:</p>
+<pre><code class="language-powershell">pip install ms-fabric-cli fabric-cicd azure-identity
+code --install-extension anthropic.claude-code
+code --install-extension fabric.vscode-fabric
+</code></pre>
+<table class="stack">
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>Reads your project, edits files and runs commands</td>
+</tr>
+<tr>
+<td>Fabric CLI (<code>fab</code>)</td>
+<td>Lists, imports, exports, runs and deletes Fabric items</td>
+</tr>
+<tr>
+<td>Azure CLI (<code>az</code>)</td>
+<td>Gives the deployment script its sign-in</td>
+</tr>
+<tr>
+<td><code>fabric-cicd</code></td>
+<td>Publishes a folder of items to a workspace</td>
+</tr>
+<tr>
+<td>Fabric extension</td>
+<td>Lets you browse workspaces inside VS Code</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="step-2" class="band"><div class="row"><h2><b>2</b><span>Create your project</span></h2><div class="text"><p>Download this repository and copy its <code>template</code> folder. That copy is your project.</p>
+<pre><code class="language-powershell">git clone https://github.com/LargoLujan/claude-code-for-fabric
+Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
+cd my-fabric-project
+git init -b main
+code .
+</code></pre>
+<p>Open <code>fabric.config.json</code> and write your own workspaces. The id is in the address bar of Fabric, after <code>/groups/</code>. If you have no production workspace yet, write the name it will have and leave the id empty.</p>
+<pre><code class="language-json">{
+  &quot;development&quot;: { &quot;workspace&quot;: &quot;Library_Dev&quot;, &quot;id&quot;: &quot;&quot; },
+  &quot;production&quot;: { &quot;workspace&quot;: &quot;Library_Prod&quot;, &quot;id&quot;: &quot;paste the id here&quot; },
+  &quot;test_prefix&quot;: &quot;tmp_&quot;
+}
+</code></pre>
+<p>What you copied:</p>
+<pre><code class="language-text">my-fabric-project
+├─ CLAUDE.md              rules Claude reads in every session
+├─ fabric.config.json     your two workspaces
+├─ fabric/                your items, in Fabric's Git format
+├─ scripts/               doctor, check, new notebook, dax, cleanup, deploy
+├─ .claude/settings.json  what Claude may run, must ask for, or cannot run
+├─ .claude/hooks/         the guard for production
+├─ .claude/skills/        the commands of step 7
+└─ .github/workflows/     check on every pull request, and deployment
+</code></pre></div></div></section><section id="step-3" class="band"><div class="row"><h2><b>3</b><span>Sign in and check everything</span></h2><div class="text"><p>Sign in to both tools. Each one opens your browser.</p>
+<pre><code class="language-powershell">fab auth login
+az login --allow-no-subscriptions
+</code></pre>
+<p>Then run the doctor. It changes nothing. It tells you what is missing and the command that fixes it.</p>
+<pre><code class="language-powershell">python scripts/doctor.py
+</code></pre>
+<p>Do not go on until the last line says <code>Ready</code>.</p>
+<p>Now open the Claude panel in VS Code, sign in, and accept the question about trusting this folder. Until you accept, Claude ignores the list of allowed commands and asks about everything.</p></div></div></section><section id="step-4" class="band"><div class="row"><h2><b>4</b><span>Know your three locks</span></h2><div class="text"><p>Claude can start in a mode that does not ask before each action, so the project brings its own limits.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>Lock</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules</td>
+<td><code>CLAUDE.md</code></td>
+<td>Claude knows it must not change production. It is guidance, not a barrier</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td><code>.claude/settings.json</code></td>
+<td>Reading runs freely. Importing, running, deleting and pushing always ask you</td>
+</tr>
+<tr>
+<td>Guard</td>
+<td><code>.claude/hooks/guard.py</code></td>
+<td>Stops any command that names production and is not a plain read</td>
+</tr>
+</tbody>
+</table>
+<p>Try it. Ask Claude:</p>
+<pre><code class="language-text">Run: fab set Library_Prod.Workspace/demo.Notebook -q description -i test
+</code></pre>
+<p>Use your own production name. It should refuse, or show <code>Blocked: this call names the production workspace</code>.</p>
+<p>The guard reads the text of the command. It cannot see a name hidden inside another script, so it does not replace the Viewer role.</p></div></div></section><section id="step-5" class="band"><div class="row"><h2><b>5</b><span>First run for engineers</span></h2><div class="text"><p>The repository includes an example with invented data from a library: a lakehouse, a notebook, a pipeline and a semantic model. Copy it into your project:</p>
+<pre><code class="language-powershell">Copy-Item -Recurse ../claude-code-for-fabric/examples/library/* fabric/
+python scripts/fabric_check.py fabric
+python scripts/deploy.py development
+</code></pre>
+<p>Run the pipeline and pass it a day:</p>
+<pre><code class="language-powershell">fab job run Library_Dev.Workspace/tmp_run_loans.DataPipeline -P day:string=2026-12-01
+</code></pre>
+<p>The notebook starts with five rows, one of them repeated, and writes four loans, two of them late. Run it again: there are still four. A load that can run twice without harm is the first thing to ask Claude for.</p>
+<p>Now break it on purpose. In <code>fabric/tmp_run_loans.DataPipeline/pipeline-content.json</code>, change <code>"Skipped"</code> to <code>"Succeeded"</code> and type this in Claude:</p>
+<pre><code class="language-text">/check
+</code></pre>
+<p>It should find that the pipeline would not start, and wait for you to choose what to fix.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>First measure for analysts</span></h2><div class="text"><p>Ask the example model a question:</p>
+<pre><code class="language-powershell">python scripts/dax.py &quot;tmp_library_model&quot; &quot;EVALUATE { [Total Loans] }&quot; --refresh
+</code></pre>
+<p>It answers <code>Value: 5</code>. Now ask Claude for a new measure:</p>
+<pre><code class="language-text">/new-measure Late rate: share of loans returned after the due date, in the library model
+</code></pre>
+<p>Claude shows you the name, the DAX, the format and one sentence saying what the measure counts and what it leaves out. Nothing is written until you say yes. Then it offers to test the measure in development and compare it with the same number worked out another way.</p>
+<p>That last part matters more than the DAX. A measure that runs is not yet a measure that is right.</p></div></div></section><section id="step-7" class="band"><div class="row"><h2><b>7</b><span>Your daily commands</span></h2><div class="text"><table class="stack">
+<thead>
+<tr>
+<th>Type this</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/new-notebook</code> + what you need</td>
+<td>Asks what is missing, writes the notebook, checks it, offers to test it</td>
+</tr>
+<tr>
+<td><code>/new-measure</code> + what you need</td>
+<td>Proposes the measure, waits for your yes, checks the result</td>
+</tr>
+<tr>
+<td><code>/check</code></td>
+<td>Reviews what changed before a pull request. Fixes nothing on its own</td>
+</tr>
+<tr>
+<td><code>/ship</code></td>
+<td>Commits on a branch and prepares the pull request. Asks before pushing</td>
+</tr>
+<tr>
+<td><code>/cleanup</code></td>
+<td>Lists temporary items and deletes them when you say yes</td>
+</tr>
+</tbody>
+</table>
+<p>For everything else, a good request has three parts: what you want, where it is, and how you will know it worked.</p>
+<pre><code class="language-text">In fabric/load_sales.Notebook, stop loading cancelled orders.
+Before you change anything, tell me which tables this affects.
+It is done when the test run gives the same total as the source without cancelled orders.
+</code></pre></div></div></section><section id="step-8" class="band"><div class="row"><h2><b>8</b><span>Mistakes Fabric does not warn you about</span></h2><div class="text"><p>I tried each of these in a real workspace. Fabric accepted all of them when they were imported. The damage shows up later, or nobody notices it.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>What is written</th>
+<th>What Fabric does</th>
+<th>Write this instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An empty markdown line as a lone <code>#</code></td>
+<td>Joins the two paragraphs</td>
+<td><code>#</code> with a space</td>
+</tr>
+<tr>
+<td>No blank line after <code># CELL ****</code></td>
+<td>Turns the code into text and cuts letters</td>
+<td>One blank line</td>
+</tr>
+<tr>
+<td>No blank line before <code># CELL ****</code></td>
+<td>Cuts the last letter of the cell above</td>
+<td>One blank line</td>
+</tr>
+<tr>
+<td>Two blank lines after the first <code># METADATA ****</code></td>
+<td>Drops the block: the notebook loses its settings</td>
+<td>Exactly one</td>
+</tr>
+<tr>
+<td>A pipeline passes a value and the notebook has no parameters cell</td>
+<td>Ignores the value and finishes as <code>Completed</code></td>
+<td>A <code># PARAMETERS CELL</code> that defines it</td>
+</tr>
+<tr>
+<td><code>Succeeded</code> and <code>Completed</code> together in a dependency</td>
+<td>The pipeline fails before its first activity</td>
+<td><code>Completed</code> and <code>Skipped</code></td>
+</tr>
+<tr>
+<td>Only <code>Completed</code>, after an activity that was skipped</td>
+<td>The closing step never runs</td>
+<td><code>Completed</code> and <code>Skipped</code></td>
+</tr>
+<tr>
+<td><code>CREATE TABLE IF NOT EXISTS delta.`path`</code> without a default lakehouse</td>
+<td>Works the first time and fails the second</td>
+<td>Check <code>DeltaTable.isDeltaTable</code> first</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to remember them. <code>scripts/fabric_check.py</code> finds all eight, works without a connection, and runs on every pull request.</p>
+<p>The first one needs a little help. In my test, Claude knew the rule, tried three times and could not write that final space with its editing tools. This command adds it, and <code>/new-notebook</code> already runs it for you:</p>
+<pre><code class="language-powershell">python scripts/fabric_check.py fabric --fix
+</code></pre></div></div></section><section id="step-9" class="band"><div class="row"><h2><b>9</b><span>Clean up and spend less</span></h2><div class="text"><p><strong>In Fabric.</strong> Everything temporary starts with <code>tmp_</code>. At the end of the day, type <code>/cleanup</code>, or run it yourself. The first command only lists.</p>
+<pre><code class="language-powershell">python scripts/cleanup.py
+python scripts/cleanup.py --delete
+</code></pre>
+<p><strong>In Claude.</strong> Every step reads the whole conversation again. In my own use, that was two thirds of the cost, far more than what Claude writes.</p>
+<ul>
+<li>One subject, one conversation. Type <code>/clear</code> when you change subject.</li>
+<li>Ask for counts and column names before asking for rows.</li>
+<li>Keep <code>CLAUDE.md</code> short. It is read in every step.</li>
+<li>Do not install large sets of skills just in case. I measured it with my own index of 78 skills over 144 runs: 36% more consumption and no better results. Other collections may behave differently, so measure yours.</li>
+</ul>
+<p><strong>Connections (MCP).</strong> The template starts with none, because <code>fab</code> already covers this guide. Add one when you miss something specific. Microsoft publishes <a href="https://github.com/microsoft/skills-for-fabric">skills and connections for Fabric</a>.</p></div></div></section><section id="step-10" class="band"><div class="row"><h2><b>10</b><span>Review and deploy</span></h2><div class="text"><ol>
+<li>Work on a branch. <code>/ship</code> takes care of it.</li>
+<li>The pull request runs <code>fabric_check.py</code>. If it finds a problem, it does not pass.</li>
+<li>A person reviews and merges.</li>
+<li>Production is published from GitHub, with the <strong>Deploy to production</strong> workflow. <code>deploy.py</code> refuses to publish to production from your computer.</li>
+</ol>
+<p>Values that change between workspaces, such as a lakehouse id, go in <code>fabric/parameter.yml</code>. They are replaced while publishing, and the files in Git stay the same.</p>
+<blockquote>
+<p>The deployment script and the value replacement are tested against a development workspace. The production workflow still has to be run from start to finish: it needs an app registration with access to your workspace, and an administrator who allows it. Try it first against a test workspace.</p>
+</blockquote></div></div></section><section id="part-11" class="band"><div class="row"><h2><span>When something fails</span></h2><div class="text"><table class="stack">
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Failed to cast json string to type: IPythonNotebook</code></td>
+<td>Add <code>--format .py</code> to <code>fab import</code>. Without it, <code>fab</code> expects an <code>.ipynb</code></td>
+</tr>
+<tr>
+<td><code>fab</code> says you are not signed in, although you were</td>
+<td><code>fab auth login</code> again. An old sign-in with an app may still be stored</td>
+</tr>
+<tr>
+<td><code>Failed to decode JWT token</code> with <code>FAB_TOKEN</code></td>
+<td>Request the token for <code>https://analysis.windows.net/powerbi/api</code></td>
+</tr>
+<tr>
+<td>Claude asks about every command</td>
+<td>Accept the trust question for this folder</td>
+</tr>
+<tr>
+<td><code>Blocked: the production guard could not run</code></td>
+<td>Read the reason in the message. It is usually <code>fabric.config.json</code></td>
+</tr>
+<tr>
+<td>The doctor says <code>'python'</code> does not work</td>
+<td>On macOS or Linux, change <code>python</code> to <code>python3</code> in <code>.claude/settings.json</code></td>
+</tr>
+</tbody>
+</table></div></div></section><section id="part-12" class="band"><div class="row"><h2><span>What has been tested</span></h2><div class="text"><p>I followed steps 2 to 9 in December 2026 in a real Fabric workspace, on Windows 11, with Fabric CLI 1.6.1 and <code>fabric-cicd</code> 1.3.0. The Claude commands were tested in terminal sessions.</p>
+<p>Not tested yet: installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of <code>/ship</code>, and the production workflow of step 10.</p>
+<p>If something fails for you, open an issue with the command and the message, without company data.</p>
+<p>This is an independent project. It is not affiliated with Microsoft or Anthropic.</p></div></div></section></main>
+<footer class="band"><p>Made by Manuel Luján. MIT license. Not affiliated with Microsoft or Anthropic.</p></footer>
+<script>
+{
+  for (const c of document.querySelectorAll('.stack td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex].textContent;
+  for (const pre of document.querySelectorAll('pre')) {
+    const box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'code'; b.type = 'button'; b.textContent = 'Copy';
+    pre.before(box); box.append(pre, b); pre.tabIndex = 0;
+    b.onclick = async () => { await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+  }
+}
+</script>
+</body>
+</html>

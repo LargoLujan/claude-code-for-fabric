@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: claude-code-for-fabric
+    runtime: static
+    staticPublishPath: ./site/public
+    buildCommand: ""

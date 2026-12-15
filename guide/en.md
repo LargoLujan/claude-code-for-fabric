@@ -1,6 +1,6 @@
 # Claude Code for Microsoft Fabric, step by step
 
-Set up VS Code so Claude can build, test and clean up Fabric items in your development workspace, without being able to touch production by accident. For data engineers and data analysts.
+Set up VS Code so Claude can build, test and clean up Fabric items in your development workspace, with production protected against accidents. For data engineers and data analysts.
 
 ## Before you start
 

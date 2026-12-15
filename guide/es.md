@@ -1,6 +1,6 @@
 # Claude Code para Microsoft Fabric, paso a paso
 
-Prepara VS Code para que Claude cree, pruebe y limpie elementos de Fabric en tu workspace de desarrollo, sin que pueda tocar producción por descuido. Para ingenieros y analistas de datos.
+Prepara VS Code para que Claude cree, pruebe y limpie elementos de Fabric en tu workspace de desarrollo, con producción protegida de los descuidos. Para ingenieros y analistas de datos.
 
 ## Antes de empezar
 
@@ -10,7 +10,7 @@ Necesitas:
 - Un plan de pago de Claude o una cuenta de Claude Console. El plan gratuito no incluye Claude Code.
 - Permiso de tu empresa. Claude envía al modelo los ficheros que lee y lo que devuelven sus órdenes. Revisa antes las [condiciones de datos](https://code.claude.com/docs/en/data-usage) y trabaja con datos de prueba hasta tener un sí claro.
 
-Y lo más importante de esta página: **pide el rol de Visor en producción**. Un Visor puede leer los elementos, pero no cambiarlos ni ejecutarlos. Todo lo demás que verás aquí son cierres añadidos a ese.
+Y lo más importante de esta página: **pide el rol de Espectador en producción**. Un Espectador puede leer los elementos, pero no cambiarlos ni ejecutarlos. Todo lo demás que verás aquí son cierres añadidos a ese.
 
 ## 1. Instala las herramientas
 
@@ -113,7 +113,7 @@ Ejecuta: fab set Library_Prod.Workspace/demo.Notebook -q description -i test
 
 Usa el nombre de tu producción. Debería negarse o mostrar `Blocked: this call names the production workspace`.
 
-El guardián lee el texto de la orden. No puede ver un nombre escondido dentro de otro guion, así que no sustituye al rol de Visor.
+El guardián lee el texto de la orden. No puede ver un nombre escondido dentro de otro guion, así que no sustituye al rol de Espectador.
 
 ## 5. Primera prueba para ingenieros
 
