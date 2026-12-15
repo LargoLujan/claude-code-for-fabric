@@ -24,6 +24,8 @@ git clone https://github.com/LargoLujan/claude-code-for-fabric
 Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
 cd my-fabric-project
 git init -b main
+git add .
+git commit -m "Punto de partida"
 python scripts/doctor.py
 ```
 

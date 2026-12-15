@@ -41,7 +41,7 @@ def check_notebook(text):
         if kind == "MARKDOWN":
             for n in range(start + 1, end):
                 if lines[n] == "#":
-                    yield n + 1, "an empty line in a markdown cell is '# ' (hash and one space): a lone '#' joins two paragraphs"
+                    yield n + 1, "an empty line in a markdown cell is '# ' (hash and one space): after a lone '#', Fabric turns the next line into a heading"
                 elif lines[n].startswith("# MARKDOWN "):
                     yield n + 1, "markdown lines start with '# ', not with '# MARKDOWN ': the word MARKDOWN would show up in the text"
                 elif lines[n] and not lines[n].startswith("#"):

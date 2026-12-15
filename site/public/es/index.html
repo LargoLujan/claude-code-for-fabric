@@ -78,8 +78,11 @@ code --install-extension fabric.vscode-fabric
 Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
 cd my-fabric-project
 git init -b main
+git add .
+git commit -m &quot;Punto de partida&quot;
 code .
 </code></pre>
+<p>Ese primer commit importa: <code>/check</code> y <code>/ship</code> comparan tu trabajo con <code>main</code>.</p>
 <p>Abre <code>fabric.config.json</code> y escribe tus workspaces. El identificador está en la barra de direcciones de Fabric, después de <code>/groups/</code>. Si aún no tienes workspace de producción, escribe el nombre que tendrá y deja el identificador vacío.</p>
 <pre><code class="language-json">{
   &quot;development&quot;: { &quot;workspace&quot;: &quot;Library_Dev&quot;, &quot;id&quot;: &quot;&quot; },
@@ -148,7 +151,7 @@ python scripts/deploy.py development
 <p>Ahora rómpelo a propósito. En <code>fabric/tmp_run_loans.DataPipeline/pipeline-content.json</code>, cambia <code>"Skipped"</code> por <code>"Succeeded"</code> y escribe en Claude:</p>
 <pre><code class="language-text">/check
 </code></pre>
-<p>Debería ver que el pipeline no arrancaría y esperar a que elijas qué arreglar.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>Primera medida para analistas</span></h2><div class="text"><p>Hazle una pregunta al modelo del ejemplo:</p>
+<p>Debería ver que el pipeline no arrancaría y esperar a que elijas qué arreglar.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>Primera medida para analistas</span></h2><div class="text"><p>El modelo del ejemplo ya está en tu workspace si hiciste el paso 5. Hazle una pregunta:</p>
 <pre><code class="language-powershell">python scripts/dax.py &quot;tmp_library_model&quot; &quot;EVALUATE { [Total Loans] }&quot; --refresh
 </code></pre>
 <p>Responde <code>Value: 5</code>. Ahora pídele a Claude una medida nueva:</p>
@@ -201,7 +204,7 @@ Estará hecho cuando la prueba dé el mismo total que el origen sin pedidos canc
 <tbody>
 <tr>
 <td>Una línea vacía de markdown con <code>#</code> a secas</td>
-<td>Junta los dos párrafos</td>
+<td>Convierte la línea siguiente en un título</td>
 <td><code>#</code> con un espacio</td>
 </tr>
 <tr>
@@ -242,7 +245,8 @@ Estará hecho cuando la prueba dé el mismo total que el origen sin pedidos canc
 </tbody>
 </table>
 <p>No hace falta que los recuerdes. <code>scripts/fabric_check.py</code> encuentra los ocho, funciona sin conexión y se ejecuta en cada pull request.</p>
-<p>El primero necesita una pequeña ayuda. En mi prueba, Claude conocía la regla, lo intentó tres veces y no consiguió escribir ese espacio final con sus herramientas de edición. Esta orden lo añade, y <code>/new-notebook</code> ya la ejecuta por ti:</p>
+<p>El séptimo sale como consejo y no tumba el pull request, porque a veces es lo que quieres.</p>
+<p>El primero se puede arreglar solo. Un espacio al final de una línea se pierde con facilidad: en una de mis pruebas Claude editó el notebook varias veces y seguía faltando. Esta orden lo añade, y <code>/new-notebook</code> ya la ejecuta:</p>
 <pre><code class="language-powershell">python scripts/fabric_check.py fabric --fix
 </code></pre></div></div></section><section id="step-9" class="band"><div class="row"><h2><b>9</b><span>Limpia y gasta menos</span></h2><div class="text"><p><strong>En Fabric.</strong> Todo lo temporal empieza por <code>tmp_</code>. Al acabar el día escribe <code>/cleanup</code>, o hazlo tú. La primera orden solo lista.</p>
 <pre><code class="language-powershell">python scripts/cleanup.py
@@ -298,7 +302,7 @@ python scripts/cleanup.py --delete
 </tr>
 </tbody>
 </table></div></div></section><section id="part-12" class="band"><div class="row"><h2><span>Qué está probado</span></h2><div class="text"><p>Seguí los pasos del 2 al 9 en diciembre de 2026 en un workspace real de Fabric, en Windows 11, con la CLI de Fabric 1.6.1 y <code>fabric-cicd</code> 1.3.0. Las órdenes de Claude se probaron en sesiones de terminal.</p>
-<p>Sin probar todavía: instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de <code>/ship</code> y el flujo de producción del paso 10.</p>
+<p>Sin probar todavía: esas mismas órdenes en el panel de VS Code, instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de <code>/ship</code> y el flujo de producción del paso 10.</p>
 <p>Si algo te falla, abre una issue con la orden y el mensaje, sin datos de tu empresa.</p>
 <p>Este es un proyecto independiente. No está afiliado a Microsoft ni a Anthropic.</p></div></div></section></main>
 <footer class="band"><p>Hecho por Manuel Luján. Licencia MIT. Sin relación con Microsoft ni Anthropic.</p></footer>

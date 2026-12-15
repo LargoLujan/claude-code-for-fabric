@@ -10,7 +10,7 @@ def test_good_notebook(): assert says(GOOD) == ""
 def test_bare_magic_is_fine(): assert says(GOOD.replace("x = 1", "%%sql\nSELECT 1")) == ""  # Fabric adds "# MAGIC" itself
 
 @pytest.mark.parametrize("old, new, expected", [
-    ("# \n# Text", "#\n# Text", "lone '#'"), ("# # Title", "# MARKDOWN # Title", "not with '# MARKDOWN '"), ("# Text", "Text", "first two characters"),
+    ("# \n# Text", "#\n# Text", "into a heading"), ("# # Title", "# MARKDOWN # Title", "not with '# MARKDOWN '"), ("# Text", "Text", "first two characters"),
     (f"# CELL {S}\n\nx", f"# CELL {S}\nx", "blank line after '# CELL'"), (f"source\n\n# METADATA {S}\n\n", f"source\n\n# METADATA {S}\n\n\n", "exactly one"),
     ("x = 1", 'spark.sql(f"CREATE TABLE IF NOT EXISTS delta.`{path}` (id INT)")', "second run"), ("# Fabric notebook source", "print(1)", "not a Fabric notebook")])
 def test_bad_notebook(old, new, expected): assert old in GOOD and expected in says(GOOD.replace(old, new, 1))

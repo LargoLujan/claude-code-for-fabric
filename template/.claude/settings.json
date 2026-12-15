@@ -27,7 +27,9 @@
       "PowerShell(python scripts/doctor.py *)",
       "PowerShell(python scripts/fabric_check.py *)",
       "Bash(python scripts/new_notebook.py *)",
-      "PowerShell(python scripts/new_notebook.py *)"
+      "PowerShell(python scripts/new_notebook.py *)",
+      "Bash(fab * --help)",
+      "PowerShell(fab * --help)"
     ],
     "ask": [
       "Bash(fab import *)",

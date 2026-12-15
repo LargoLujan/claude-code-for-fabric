@@ -14,7 +14,7 @@ Microsoft Fabric items live in `fabric/`, in the format Fabric's Git integration
 - Never print tokens, connection strings or real data rows in files, commits or pull requests.
 
 ## Fabric rules that are easy to break
-- In a `# MARKDOWN` cell every line starts with `# `. An empty line is `# ` (hash and one space), never a lone `#`. Do not fight with that space: `python scripts/fabric_check.py fabric --fix` adds it.
+- In a `# MARKDOWN` cell every line starts with `# `. An empty line is `# ` (hash and one space), never a lone `#`, which turns the next line into a heading. Do not fight with that space: `python scripts/fabric_check.py fabric --fix` adds it.
 - To create a Delta table by path, check first with `DeltaTable.isDeltaTable(spark, path)`. ``CREATE TABLE IF NOT EXISTS delta.`path` `` fails on the second run when the notebook has no default lakehouse.
 - `scripts/fabric_check.py` knows the other common mistakes. Trust its message over your memory.
 

@@ -49,8 +49,12 @@ git clone https://github.com/LargoLujan/claude-code-for-fabric
 Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
 cd my-fabric-project
 git init -b main
+git add .
+git commit -m "Punto de partida"
 code .
 ```
+
+Ese primer commit importa: `/check` y `/ship` comparan tu trabajo con `main`.
 
 Abre `fabric.config.json` y escribe tus workspaces. El identificador está en la barra de direcciones de Fabric, después de `/groups/`. Si aún no tienes workspace de producción, escribe el nombre que tendrá y deja el identificador vacío.
 
@@ -143,7 +147,7 @@ Debería ver que el pipeline no arrancaría y esperar a que elijas qué arreglar
 
 ## 6. Primera medida para analistas
 
-Hazle una pregunta al modelo del ejemplo:
+El modelo del ejemplo ya está en tu workspace si hiciste el paso 5. Hazle una pregunta:
 
 ```powershell
 python scripts/dax.py "tmp_library_model" "EVALUATE { [Total Loans] }" --refresh
@@ -183,7 +187,7 @@ He probado cada uno en un workspace real. Fabric los aceptó todos al importarlo
 
 | Lo que está escrito | Lo que hace Fabric | Escribe esto |
 |---|---|---|
-| Una línea vacía de markdown con `#` a secas | Junta los dos párrafos | `# ` con un espacio |
+| Una línea vacía de markdown con `#` a secas | Convierte la línea siguiente en un título | `# ` con un espacio |
 | Sin línea en blanco después de `# CELL ****` | Convierte el código en texto y le quita letras | Una línea en blanco |
 | Sin línea en blanco antes de `# CELL ****` | Quita la última letra de la celda de arriba | Una línea en blanco |
 | Dos líneas en blanco tras la primera `# METADATA ****` | Pierde el bloque: el notebook se queda sin su configuración | Solo una |
@@ -194,7 +198,9 @@ He probado cada uno en un workspace real. Fabric los aceptó todos al importarlo
 
 No hace falta que los recuerdes. `scripts/fabric_check.py` encuentra los ocho, funciona sin conexión y se ejecuta en cada pull request.
 
-El primero necesita una pequeña ayuda. En mi prueba, Claude conocía la regla, lo intentó tres veces y no consiguió escribir ese espacio final con sus herramientas de edición. Esta orden lo añade, y `/new-notebook` ya la ejecuta por ti:
+El séptimo sale como consejo y no tumba el pull request, porque a veces es lo que quieres.
+
+El primero se puede arreglar solo. Un espacio al final de una línea se pierde con facilidad: en una de mis pruebas Claude editó el notebook varias veces y seguía faltando. Esta orden lo añade, y `/new-notebook` ya la ejecuta:
 
 ```powershell
 python scripts/fabric_check.py fabric --fix
@@ -244,7 +250,7 @@ Los valores que cambian entre workspaces, como el identificador de un lakehouse,
 
 Seguí los pasos del 2 al 9 en diciembre de 2026 en un workspace real de Fabric, en Windows 11, con la CLI de Fabric 1.6.1 y `fabric-cicd` 1.3.0. Las órdenes de Claude se probaron en sesiones de terminal.
 
-Sin probar todavía: instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de `/ship` y el flujo de producción del paso 10.
+Sin probar todavía: esas mismas órdenes en el panel de VS Code, instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de `/ship` y el flujo de producción del paso 10.
 
 Si algo te falla, abre una issue con la orden y el mensaje, sin datos de tu empresa.
 

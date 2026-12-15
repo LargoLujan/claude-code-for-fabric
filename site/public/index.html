@@ -78,8 +78,11 @@ code --install-extension fabric.vscode-fabric
 Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
 cd my-fabric-project
 git init -b main
+git add .
+git commit -m &quot;Start from the template&quot;
 code .
 </code></pre>
+<p>That first commit matters: <code>/check</code> and <code>/ship</code> compare your work with <code>main</code>.</p>
 <p>Open <code>fabric.config.json</code> and write your own workspaces. The id is in the address bar of Fabric, after <code>/groups/</code>. If you have no production workspace yet, write the name it will have and leave the id empty.</p>
 <pre><code class="language-json">{
   &quot;development&quot;: { &quot;workspace&quot;: &quot;Library_Dev&quot;, &quot;id&quot;: &quot;&quot; },
@@ -148,7 +151,7 @@ python scripts/deploy.py development
 <p>Now break it on purpose. In <code>fabric/tmp_run_loans.DataPipeline/pipeline-content.json</code>, change <code>"Skipped"</code> to <code>"Succeeded"</code> and type this in Claude:</p>
 <pre><code class="language-text">/check
 </code></pre>
-<p>It should find that the pipeline would not start, and wait for you to choose what to fix.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>First measure for analysts</span></h2><div class="text"><p>Ask the example model a question:</p>
+<p>It should find that the pipeline would not start, and wait for you to choose what to fix.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>First measure for analysts</span></h2><div class="text"><p>The example model is already in your workspace if you did step 5. Ask it a question:</p>
 <pre><code class="language-powershell">python scripts/dax.py &quot;tmp_library_model&quot; &quot;EVALUATE { [Total Loans] }&quot; --refresh
 </code></pre>
 <p>It answers <code>Value: 5</code>. Now ask Claude for a new measure:</p>
@@ -201,7 +204,7 @@ It is done when the test run gives the same total as the source without cancelle
 <tbody>
 <tr>
 <td>An empty markdown line as a lone <code>#</code></td>
-<td>Joins the two paragraphs</td>
+<td>Turns the next line into a heading</td>
 <td><code>#</code> with a space</td>
 </tr>
 <tr>
@@ -242,7 +245,8 @@ It is done when the test run gives the same total as the source without cancelle
 </tbody>
 </table>
 <p>You do not need to remember them. <code>scripts/fabric_check.py</code> finds all eight, works without a connection, and runs on every pull request.</p>
-<p>The first one needs a little help. In my test, Claude knew the rule, tried three times and could not write that final space with its editing tools. This command adds it, and <code>/new-notebook</code> already runs it for you:</p>
+<p>The seventh one is shown as advice and does not fail the pull request, because sometimes it is what you want.</p>
+<p>The first one can be fixed for you. A space at the end of a line is easy to lose: in one of my tests Claude edited the notebook several times and it was still missing. This command adds it, and <code>/new-notebook</code> already runs it:</p>
 <pre><code class="language-powershell">python scripts/fabric_check.py fabric --fix
 </code></pre></div></div></section><section id="step-9" class="band"><div class="row"><h2><b>9</b><span>Clean up and spend less</span></h2><div class="text"><p><strong>In Fabric.</strong> Everything temporary starts with <code>tmp_</code>. At the end of the day, type <code>/cleanup</code>, or run it yourself. The first command only lists.</p>
 <pre><code class="language-powershell">python scripts/cleanup.py
@@ -298,7 +302,7 @@ python scripts/cleanup.py --delete
 </tr>
 </tbody>
 </table></div></div></section><section id="part-12" class="band"><div class="row"><h2><span>What has been tested</span></h2><div class="text"><p>I followed steps 2 to 9 in December 2026 in a real Fabric workspace, on Windows 11, with Fabric CLI 1.6.1 and <code>fabric-cicd</code> 1.3.0. The Claude commands were tested in terminal sessions.</p>
-<p>Not tested yet: installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of <code>/ship</code>, and the production workflow of step 10.</p>
+<p>Not tested yet: the same commands inside the VS Code panel, installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of <code>/ship</code>, and the production workflow of step 10.</p>
 <p>If something fails for you, open an issue with the command and the message, without company data.</p>
 <p>This is an independent project. It is not affiliated with Microsoft or Anthropic.</p></div></div></section></main>
 <footer class="band"><p>Made by Manuel Luján. MIT license. Not affiliated with Microsoft or Anthropic.</p></footer>

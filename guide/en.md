@@ -49,8 +49,12 @@ git clone https://github.com/LargoLujan/claude-code-for-fabric
 Copy-Item -Recurse claude-code-for-fabric/template my-fabric-project
 cd my-fabric-project
 git init -b main
+git add .
+git commit -m "Start from the template"
 code .
 ```
+
+That first commit matters: `/check` and `/ship` compare your work with `main`.
 
 Open `fabric.config.json` and write your own workspaces. The id is in the address bar of Fabric, after `/groups/`. If you have no production workspace yet, write the name it will have and leave the id empty.
 
@@ -143,7 +147,7 @@ It should find that the pipeline would not start, and wait for you to choose wha
 
 ## 6. First measure for analysts
 
-Ask the example model a question:
+The example model is already in your workspace if you did step 5. Ask it a question:
 
 ```powershell
 python scripts/dax.py "tmp_library_model" "EVALUATE { [Total Loans] }" --refresh
@@ -183,7 +187,7 @@ I tried each of these in a real workspace. Fabric accepted all of them when they
 
 | What is written | What Fabric does | Write this instead |
 |---|---|---|
-| An empty markdown line as a lone `#` | Joins the two paragraphs | `# ` with a space |
+| An empty markdown line as a lone `#` | Turns the next line into a heading | `# ` with a space |
 | No blank line after `# CELL ****` | Turns the code into text and cuts letters | One blank line |
 | No blank line before `# CELL ****` | Cuts the last letter of the cell above | One blank line |
 | Two blank lines after the first `# METADATA ****` | Drops the block: the notebook loses its settings | Exactly one |
@@ -194,7 +198,9 @@ I tried each of these in a real workspace. Fabric accepted all of them when they
 
 You do not need to remember them. `scripts/fabric_check.py` finds all eight, works without a connection, and runs on every pull request.
 
-The first one needs a little help. In my test, Claude knew the rule, tried three times and could not write that final space with its editing tools. This command adds it, and `/new-notebook` already runs it for you:
+The seventh one is shown as advice and does not fail the pull request, because sometimes it is what you want.
+
+The first one can be fixed for you. A space at the end of a line is easy to lose: in one of my tests Claude edited the notebook several times and it was still missing. This command adds it, and `/new-notebook` already runs it:
 
 ```powershell
 python scripts/fabric_check.py fabric --fix
@@ -244,7 +250,7 @@ Values that change between workspaces, such as a lakehouse id, go in `fabric/par
 
 I followed steps 2 to 9 in December 2026 in a real Fabric workspace, on Windows 11, with Fabric CLI 1.6.1 and `fabric-cicd` 1.3.0. The Claude commands were tested in terminal sessions.
 
-Not tested yet: installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of `/ship`, and the production workflow of step 10.
+Not tested yet: the same commands inside the VS Code panel, installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of `/ship`, and the production workflow of step 10.
 
 If something fails for you, open an issue with the command and the message, without company data.
 
