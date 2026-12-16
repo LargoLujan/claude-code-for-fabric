@@ -6,7 +6,7 @@ A step-by-step guide and a project template to work on Microsoft Fabric with Cla
 
 <img src="images/overview-en.svg" width="420" alt="Claude changes the development workspace, asking first. Rules, permissions and a guard keep it out of production, which only changes after a person reviews the work.">
 
-**Read the guide: [guide/en.md](guide/en.md)**
+**Read the guide: [on the web](https://manuellujanvilchez.onrender.com/claude-code-fabric/) or [here on GitHub](guide/en.md)**
 
 ## What you get
 

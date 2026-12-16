@@ -2,18 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code para Microsoft Fabric, paso a paso</title>
 <meta name="description" content="Prepara VS Code para que Claude cree, pruebe y limpie elementos de Fabric en tu workspace de desarrollo, con producción protegida de los descuidos. Para ingenieros y analistas de datos.">
+<meta name="author" content="Manuel Luján Vílchez">
+<link rel="canonical" href="https://manuellujanvilchez.onrender.com/claude-code-fabric/es/">
+<link rel="alternate" hreflang="en" href="https://manuellujanvilchez.onrender.com/claude-code-fabric/">
+<link rel="alternate" hreflang="es" href="https://manuellujanvilchez.onrender.com/claude-code-fabric/es/">
 <meta name="theme-color" content="#0b1020">
 <meta property="og:title" content="Claude Code para Microsoft Fabric, paso a paso">
 <meta property="og:description" content="Prepara VS Code para que Claude cree, pruebe y limpie elementos de Fabric en tu workspace de desarrollo, con producción protegida de los descuidos. Para ingenieros y analistas de datos.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://manuellujanvilchez.onrender.com/claude-code-fabric/es/">
+<meta property="og:image" content="https://manuellujanvilchez.onrender.com/claude-code-fabric/art/cover-es.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../art/icon.png" type="image/png">
 <link rel="preload" href="../fonts/pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
-<body id="top">
+<body id="top" data-copy="Copiar" data-copied="Copiado">
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="bar"><a class="brand" href="https://manuellujanvilchez.onrender.com/" aria-label="Web de Manuel Luján Vílchez"><img src="../art/icon.png" alt="" width="28" height="28">MLV</a>
 <nav aria-label="Pasos"><a href="#part-0">Antes de empezar</a><a href="#step-1">1 · Instala las herramientas</a><a href="#step-2">2 · Crea tu proyecto</a><a href="#step-3">3 · Inicia sesión y compruébalo todo</a><a href="#step-4">4 · Conoce tus tres cierres</a><a href="#step-5">5 · Primera prueba para ingenieros</a><a href="#step-6">6 · Primera medida para analistas</a><a href="#step-7">7 · Tus órdenes de cada día</a><a href="#step-8">8 · Fallos de los que Fabric no avisa</a><a href="#step-9">9 · Limpia y gasta menos</a><a href="#step-10">10 · Revisa y despliega</a><a href="#part-11">Cuando algo falla</a><a href="#part-12">Qué está probado</a></nav>
@@ -22,7 +30,7 @@
 <div><h1>Claude Code para Microsoft Fabric, paso a paso</h1><p class="intro">Prepara VS Code para que Claude cree, pruebe y limpie elementos de Fabric en tu workspace de desarrollo, con producción protegida de los descuidos. Para ingenieros y analistas de datos.</p>
 <p class="go"><a class="main" href="#step-1">Empezar por el paso 1</a><a href="https://github.com/LargoLujan/claude-code-for-fabric">Ver el código</a></p>
 <div class="desk" aria-hidden="true"><img src="../art/desk.webp" alt=""></div></div>
-<figure><svg viewBox="0 0 480 500" role="img" aria-label="Claude cambia el workspace de desarrollo y pregunta antes. Tres cierres, normas, permisos y un guardián, lo dejan fuera de producción, que solo cambia cuando una persona revisa el trabajo."><style>text{font:600 19px "Segoe UI",system-ui,sans-serif;fill:#e9eef8}.b{font-size:30px;font-weight:700}.g,.b{fill:#06281a}.a{fill:#1b1300}</style>
+<figure><svg viewBox="0 0 480 500" role="img" aria-label="Claude cambia el workspace de desarrollo y pregunta antes. Tres cierres, normas, permisos y un guardián, lo dejan fuera de producción, que solo cambia cuando una persona revisa el trabajo.">
 <rect x="16" y="16" width="196" height="92" fill="#3ddc97"/><text x="34" y="56" class="b">Claude</text><text x="34" y="86" class="g">pregunta antes</text>
 <rect x="212" y="60" width="44" height="4" fill="#b8c3dc"/><rect x="256" y="49.5" width="5" height="5" fill="#b8c3dc"/><rect x="256" y="54.5" width="5" height="5" fill="#b8c3dc"/><rect x="261" y="54.5" width="5" height="5" fill="#b8c3dc"/><rect x="256" y="59.5" width="5" height="5" fill="#b8c3dc"/><rect x="261" y="59.5" width="5" height="5" fill="#b8c3dc"/><rect x="266" y="59.5" width="5" height="5" fill="#b8c3dc"/><rect x="256" y="64.5" width="5" height="5" fill="#b8c3dc"/><rect x="261" y="64.5" width="5" height="5" fill="#b8c3dc"/><rect x="256" y="69.5" width="5" height="5" fill="#b8c3dc"/><rect x="112" y="108" width="4" height="34" fill="#b8c3dc"/>
 <path d="M281 16H459V21H464V187H459V192H281V187H276V21H281Z" fill="#3ddc97"/><path d="M283.5 18.5H456.5V23.5H461.5V184.5H456.5V189.5H283.5V184.5H278.5V23.5H283.5Z" fill="#141c33"/><text x="292" y="47">Desarrollo</text><rect x="292" y="114" width="156" height="4" fill="#4a5f96"/><rect x="296" y="74" width="12" height="40" fill="#3ddc97"/><rect x="311" y="80" width="17" height="34" fill="#ffcc4d"/><rect x="331" y="70" width="10" height="44" fill="#7cb8ff"/><rect x="344" y="84" width="14" height="30" fill="#3ddc97"/><rect x="361" y="76" width="20" height="38" fill="#ffcc4d"/><rect x="384" y="72" width="12" height="42" fill="#7cb8ff"/><rect x="399" y="74" width="17" height="40" fill="#3ddc97"/><rect x="419" y="80" width="10" height="34" fill="#ffcc4d"/><rect x="432" y="70" width="14" height="44" fill="#7cb8ff"/><rect x="292" y="174" width="156" height="4" fill="#4a5f96"/><rect x="296" y="134" width="12" height="40" fill="#3ddc97"/><rect x="311" y="140" width="17" height="34" fill="#ffcc4d"/><rect x="331" y="130" width="10" height="44" fill="#7cb8ff"/><rect x="344" y="144" width="14" height="30" fill="#3ddc97"/><rect x="361" y="136" width="20" height="38" fill="#ffcc4d"/>
@@ -314,26 +322,6 @@ python scripts/cleanup.py --delete
 <footer class="band"><p>Hecho por <a href="https://manuellujanvilchez.onrender.com/">Manuel Luján Vílchez</a>. Licencia MIT, salvo el pixel art y la letra pixel. Sin relación con Microsoft ni Anthropic.</p></footer>
 <script src="../art/scene-data.js"></script>
 <script src="../art/scene.js"></script>
-<script>
-{
-  for (const c of document.querySelectorAll('.stack td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex].textContent;
-  for (const pre of document.querySelectorAll('pre')) {
-    const box = document.createElement('div'), b = document.createElement('button');
-    box.className = 'code'; b.type = 'button'; b.textContent = 'Copiar';
-    pre.before(box); box.append(pre, b); pre.tabIndex = 0;
-    b.onclick = async () => { await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1600); };
-  }
-  const nav = document.querySelector('nav'), links = [...nav.children], parts = links.map(a => document.querySelector(a.hash)), line = document.querySelector('.progress span');
-  let now = -1;
-  const follow = () => {
-    line.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
-    const n = parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35);
-    if (n === now) return;
-    links[now]?.removeAttribute('aria-current'); links[n]?.setAttribute('aria-current', 'true'); now = n;
-    if (n >= 0) nav.scrollLeft = links[n].offsetLeft - nav.offsetLeft - 40;
-  };
-  addEventListener('scroll', follow, { passive: true }); follow();
-}
-</script>
+<script src="../guide.js"></script>
 </body>
 </html>

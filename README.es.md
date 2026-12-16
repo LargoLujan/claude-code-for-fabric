@@ -6,7 +6,7 @@ Una guía paso a paso y una plantilla de proyecto para trabajar en Microsoft Fab
 
 <img src="images/overview-es.svg" width="420" alt="Claude cambia el workspace de desarrollo y pregunta antes. Normas, permisos y un guardián lo dejan fuera de producción, que solo cambia cuando una persona revisa el trabajo.">
 
-**Lee la guía: [guide/es.md](guide/es.md)**
+**Lee la guía: [en la web](https://manuellujanvilchez.onrender.com/claude-code-fabric/es/) o [aquí, en GitHub](guide/es.md)**
 
 ## Qué te llevas
 

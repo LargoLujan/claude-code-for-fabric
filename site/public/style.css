@@ -30,7 +30,7 @@ nav a{flex:none;padding:6px 10px;color:var(--soft);text-decoration:none;font-siz
 .go .main{background:var(--green);color:#06281a;box-shadow:0 4px 0 var(--shade)}.go .main:hover{background:#5ae5ab}.go .main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shade)}
 .desk{width:142px;height:142px;margin:26px 0 0;overflow:hidden;filter:drop-shadow(3px 4px 0 rgb(0 0 0/.45))}.desk img{display:block;width:800%;max-width:none;height:100%;image-rendering:pixelated;animation:desk 1s steps(8) infinite}
 @keyframes desk{to{transform:translateX(-100%)}}
-figure{margin:0}svg{display:block;width:100%;max-width:500px;margin:auto}
+figure{margin:0}svg{display:block;width:100%;max-width:500px;margin:auto}svg text{font:600 19px var(--body);fill:var(--ink)}svg .b{font-size:30px;font-weight:700}svg .g,svg .b{fill:#06281a}svg .a{fill:#1b1300}
 main .band:nth-child(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}main .band+.band{border-top:2px solid var(--line)}
 code{font:.9em/1.5 var(--mono);font-variant-ligatures:none;overflow-wrap:anywhere}
 :not(pre)>code{background:var(--panel2);color:var(--ink);padding:.1em .4em}

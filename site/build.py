@@ -12,6 +12,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/public"
 REPO = "https://github.com/LargoLujan/claude-code-for-fabric"
 AUTHOR = "https://manuellujanvilchez.onrender.com/"
+WEB = AUTHOR + "claude-code-fabric/"  # where site/public is published
+# Only its own files: no inline scripts or styles, no other servers
+POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 GREEN, AMBER, BLUE, ROSE, LINE, SOFT = "#3ddc97", "#ffcc4d", "#7cb8ff", "#ff8fa3", "#4a5f96", "#b8c3dc"
 TEXT = {
     "en": dict(start="Start with step 1", code="See the code", copy="Copy", copied="Copied", nav="Steps", author="Website of Manuel Luján Vílchez", language="Language",
@@ -57,12 +60,12 @@ def shelf(x, y, width, full=1):
     return "".join(shapes)
 
 
-def picture(t, attributes=""):
+def picture(t, attributes='viewBox="0 0 480 500"', style=""):
     claude, asks, dev, prod, rules, permissions, guard, review = t["pic"]
     lock = lambda y, name: frame(16, y, 196, 46, "#1b2542", LINE) + glyph(LOCK, 32, y + 12, 3, AMBER) + f'<text x="66" y="{y + 30}">{name}</text>'
     case = lambda y, name, line, full: frame(276, y, 188, 176, "#141c33", line) + f'<text x="292" y="{y + 31}">{name}</text>' + shelf(292, y + 98, 156) + shelf(292, y + 158, 156, full)
     dots = "".join(rect(112, 306 + v, 4, 4, ROSE) for v in range(0, 91, 13)) + "".join(rect(127 + v, 394, 4, 4, ROSE) for v in range(0, 79, 13))
-    return f'''<svg {attributes or 'viewBox="0 0 480 500"'} role="img" aria-label="{html.escape(t["alt"])}"><style>{PICTURE_CSS}</style>
+    return f'''<svg {attributes} role="img" aria-label="{html.escape(t["alt"])}">{style}
 {rect(16, 16, 196, 92, GREEN)}<text x="34" y="56" class="b">{claude}</text><text x="34" y="86" class="g">{asks}</text>
 {rect(212, 60, 44, 4, SOFT)}{glyph(RIGHT, 256, 49.5, 5, SOFT)}{rect(112, 108, 4, 34, SOFT)}
 {case(16, dev, GREEN, .6)}
@@ -97,18 +100,26 @@ def page(lang):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{POLICY}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(first)}">
+<meta name="author" content="Manuel Luján Vílchez">
+<link rel="canonical" href="{WEB}{"es/" if lang == "es" else ""}">
+<link rel="alternate" hreflang="en" href="{WEB}">
+<link rel="alternate" hreflang="es" href="{WEB}es/">
 <meta name="theme-color" content="#0b1020">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(first)}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="{WEB}{"es/" if lang == "es" else ""}">
+<meta property="og:image" content="{WEB}art/cover-{lang}.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}art/icon.png" type="image/png">
 <link rel="preload" href="{up}fonts/pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 </head>
-<body id="top">
+<body id="top" data-copy="{t["copy"]}" data-copied="{t["copied"]}">
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="bar"><a class="brand" href="{AUTHOR}" aria-label="{t["author"]}"><img src="{up}art/icon.png" alt="" width="28" height="28">MLV</a>
 <nav aria-label="{t["nav"]}">{"".join(nav)}</nav>
@@ -122,27 +133,7 @@ def page(lang):
 <footer class="band"><p>{t["foot"]} <a href="{AUTHOR}">Manuel Luján Vílchez</a>. {t["rights"]}</p></footer>
 <script src="{up}art/scene-data.js"></script>
 <script src="{up}art/scene.js"></script>
-<script>
-{{
-  for (const c of document.querySelectorAll('.stack td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex].textContent;
-  for (const pre of document.querySelectorAll('pre')) {{
-    const box = document.createElement('div'), b = document.createElement('button');
-    box.className = 'code'; b.type = 'button'; b.textContent = '{t["copy"]}';
-    pre.before(box); box.append(pre, b); pre.tabIndex = 0;
-    b.onclick = async () => {{ await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = '{t["copied"]}'; setTimeout(() => b.textContent = '{t["copy"]}', 1600); }};
-  }}
-  const nav = document.querySelector('nav'), links = [...nav.children], parts = links.map(a => document.querySelector(a.hash)), line = document.querySelector('.progress span');
-  let now = -1;
-  const follow = () => {{
-    line.style.transform = `scaleX(${{scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)}})`;
-    const n = parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35);
-    if (n === now) return;
-    links[now]?.removeAttribute('aria-current'); links[n]?.setAttribute('aria-current', 'true'); now = n;
-    if (n >= 0) nav.scrollLeft = links[n].offsetLeft - nav.offsetLeft - 40;
-  }};
-  addEventListener('scroll', follow, {{ passive: true }}); follow();
-}}
-</script>
+<script src="{up}guide.js"></script>
 </body>
 </html>
 '''
@@ -152,6 +143,6 @@ if __name__ == "__main__":
     (OUT / "es").mkdir(parents=True, exist_ok=True)
     for lang, path in (("en", "index.html"), ("es", "es/index.html")):
         (OUT / path).write_text(page(lang), encoding="utf-8", newline="\n")
-        svg = picture(TEXT[lang], 'xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="-40 -30 560 560"').replace("</style>", "</style>" + rect(-40, -30, 560, 560, "#0b1020"), 1)
+        svg = picture(TEXT[lang], 'xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="-40 -30 560 560"', f"<style>{PICTURE_CSS}</style>" + rect(-40, -30, 560, 560, "#0b1020"))
         (ROOT / f"images/overview-{lang}.svg").write_text(svg + "\n", encoding="utf-8", newline="\n")
     print("Built", OUT)
