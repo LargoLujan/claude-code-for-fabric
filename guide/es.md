@@ -250,7 +250,9 @@ Los valores que cambian entre workspaces, como el identificador de un lakehouse,
 
 Seguí los pasos del 2 al 9 en diciembre de 2026 en un workspace real de Fabric, en Windows 11, con la CLI de Fabric 1.6.1 y `fabric-cicd` 1.3.0. Las órdenes de Claude se probaron en sesiones de terminal.
 
-Sin probar todavía: esas mismas órdenes en el panel de VS Code, instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de `/ship` y el flujo de producción del paso 10.
+En el panel de VS Code he probado `/check`: encontró un fallo puesto a propósito y preguntó antes de corregirlo.
+
+Sin probar todavía: las demás órdenes en el panel, instalarlo todo en un ordenador vacío (el paso 1 sigue las instrucciones oficiales), macOS, Linux, la subida final de `/ship` y el flujo de producción del paso 10.
 
 Si algo te falla, abre una issue con la orden y el mensaje, sin datos de tu empresa.
 

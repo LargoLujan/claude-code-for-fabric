@@ -250,7 +250,9 @@ Values that change between workspaces, such as a lakehouse id, go in `fabric/par
 
 I followed steps 2 to 9 in December 2026 in a real Fabric workspace, on Windows 11, with Fabric CLI 1.6.1 and `fabric-cicd` 1.3.0. The Claude commands were tested in terminal sessions.
 
-Not tested yet: the same commands inside the VS Code panel, installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of `/ship`, and the production workflow of step 10.
+In the VS Code panel I have tested `/check`, which found a mistake placed on purpose and asked before fixing it.
+
+Not tested yet: the other commands inside the panel, installing everything on an empty computer (step 1 follows the official instructions), macOS, Linux, the push at the end of `/ship`, and the production workflow of step 10.
 
 If something fails for you, open an issue with the command and the message, without company data.
 
