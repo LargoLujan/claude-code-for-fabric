@@ -1,4 +1,4 @@
-"""Build the static site from guide/en.md and guide/es.md.
+"""Build the static site and the README pictures from guide/en.md and guide/es.md.
 
 Usage: pip install markdown && python site/build.py
 """
@@ -11,40 +11,65 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/public"
 REPO = "https://github.com/LargoLujan/claude-code-for-fabric"
+AUTHOR = "https://manuellujanvilchez.onrender.com/"
+GREEN, AMBER, BLUE, ROSE, LINE, SOFT = "#3ddc97", "#ffcc4d", "#7cb8ff", "#ff8fa3", "#4a5f96", "#b8c3dc"
 TEXT = {
-    "en": dict(other="es", other_name="Español", home="/", other_home="/es/", start="Start with step 1", code="See the code", copy="Copy", copied="Copied", nav="Steps",
+    "en": dict(start="Start with step 1", code="See the code", copy="Copy", copied="Copied", nav="Steps", author="Website of Manuel Luján Vílchez", language="Language",
                pic=["Claude", "asks you first", "Development", "Production", "Rules", "Permissions", "Guard", "Review"],
                alt="Claude changes the development workspace, asking first. Three locks, rules, permissions and a guard, keep it out of production, which only changes after a person reviews the work.",
-               foot="Made by Manuel Luján. MIT license. Not affiliated with Microsoft or Anthropic."),
-    "es": dict(other="en", other_name="English", home="/es/", other_home="/", start="Empezar por el paso 1", code="Ver el código", copy="Copiar", copied="Copiado", nav="Pasos",
+               foot="Made by", rights="MIT license, except the pixel art and the pixel font. Not affiliated with Microsoft or Anthropic."),
+    "es": dict(start="Empezar por el paso 1", code="Ver el código", copy="Copiar", copied="Copiado", nav="Pasos", author="Web de Manuel Luján Vílchez", language="Idioma",
                pic=["Claude", "pregunta antes", "Desarrollo", "Producción", "Normas", "Permisos", "Guardián", "Revisión"],
                alt="Claude cambia el workspace de desarrollo y pregunta antes. Tres cierres, normas, permisos y un guardián, lo dejan fuera de producción, que solo cambia cuando una persona revisa el trabajo.",
-               foot="Hecho por Manuel Luján. Licencia MIT. Sin relación con Microsoft ni Anthropic."),
+               foot="Hecho por", rights="Licencia MIT, salvo el pixel art y la letra pixel. Sin relación con Microsoft ni Anthropic."),
 }
+LOCK = ["..###..", ".#...#.", ".#...#.", "#######", "###.###", "###.###", "#######"]
+CROSS = ["#...#", ".#.#.", "..#..", ".#.#.", "#...#"]
+RIGHT, DOWN = ["#..", "##.", "###", "##.", "#.."], ["#####", ".###.", "..#.."]
+PICTURE_CSS = 'text{font:600 19px "Segoe UI",system-ui,sans-serif;fill:#e9eef8}.b{font-size:30px;font-weight:700}.g,.b{fill:#06281a}.a{fill:#1b1300}'
 
 
-def books(x, y, width, colors):
-    """A shelf of books: position and size repeat in a fixed pattern."""
-    shapes, left, n = [], x, 0
-    while left + 12 < x + width:
+def rect(x, y, w, h, color):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
+
+
+def glyph(rows, x, y, size, color):
+    """Pixel icon: one square for each #."""
+    return "".join(rect(x + c * size, y + r * size, size, size, color) for r, row in enumerate(rows) for c, cell in enumerate(row) if cell == "#")
+
+
+def frame(x, y, w, h, fill, line):
+    """Panel with stepped corners."""
+    def shape(i, color):
+        a, b, c, d, n = x + i, y + i, x + w - i, y + h - i, 5
+        return f'<path d="M{a + n} {b}H{c - n}V{b + n}H{c}V{d - n}H{c - n}V{d}H{a + n}V{d - n}H{a}V{b + n}H{a + n}Z" fill="{color}"/>'
+    return shape(0, line) + shape(2.5, fill)
+
+
+def shelf(x, y, width, full=1):
+    """Blocks on a board: position and size repeat in a fixed pattern."""
+    shapes, left, n = [rect(x, y, width, 4, LINE)], x + 4, 0
+    while left + 12 < x + width * full:
         wide, tall = (12, 17, 10, 14, 20)[n % 5], (40, 34, 44, 30, 38, 42)[n % 6]
-        shapes.append(f'<rect x="{left}" y="{y - tall}" width="{wide}" height="{tall}" fill="{colors[n % len(colors)]}"/>')
+        wide = min(wide, x + width - left)
+        shapes.append(rect(left, y - tall, wide, tall, (GREEN, AMBER, BLUE)[n % 3]))
         left, n = left + wide + 3, n + 1
     return "".join(shapes)
 
 
-def picture(t):
+def picture(t, attributes=""):
     claude, asks, dev, prod, rules, permissions, guard, review = t["pic"]
-    lock = lambda y, name: f'<rect x="16" y="{y}" width="196" height="46" rx="4" class="k"/><path d="M34 {y + 22}v-5a7 7 0 0 1 14 0v5" class="o"/><rect x="31" y="{y + 21}" width="20" height="15" rx="2" class="p"/><text x="64" y="{y + 30}" class="w">{name}</text>'
-    case = lambda y, kind, name, text: f'<rect x="276" y="{y}" width="188" height="176" rx="4" class="{kind}"/><text x="292" y="{y + 31}" class="{text}">{name}</text><path d="M288 {y + 100}h164M288 {y + 160}h164" class="s {text}"/>'
-    return f'''<svg viewBox="0 0 480 500" role="img" aria-label="{html.escape(t["alt"])}">
-<rect x="16" y="16" width="196" height="92" rx="4" class="p"/><text x="34" y="56" class="b">{claude}</text><text x="34" y="84" class="t">{asks}</text>
-<path d="M212 62h52m-12-9 12 9-12 9" class="l"/>
-{case(16, "v", dev, "t")}{books(292, 114, 150, ["#111", "#00a86b", "#ffd6e0"])}{books(292, 174, 96, ["#00a86b", "#111", "#ffd6e0"])}
-<path d="M114 108v34" class="l"/>{lock(142, rules)}{lock(198, permissions)}{lock(254, guard)}
-<path d="M114 300v96h96" class="l d"/><path d="m222 384 24 24m0-24-24 24" class="l"/>
-<path d="M370 192v104m-9-12 9 12 9-12" class="l"/><rect x="310" y="222" width="120" height="38" rx="19" class="p"/><text x="370" y="247" text-anchor="middle" class="t">{review}</text>
-{case(308, "k", prod, "w")}{books(292, 406, 156, ["#fff", "#ffd6e0", "#00a86b"])}{books(292, 466, 156, ["#ffd6e0", "#fff", "#00a86b"])}
+    lock = lambda y, name: frame(16, y, 196, 46, "#1b2542", LINE) + glyph(LOCK, 32, y + 12, 3, AMBER) + f'<text x="66" y="{y + 30}">{name}</text>'
+    case = lambda y, name, line, full: frame(276, y, 188, 176, "#141c33", line) + f'<text x="292" y="{y + 31}">{name}</text>' + shelf(292, y + 98, 156) + shelf(292, y + 158, 156, full)
+    dots = "".join(rect(112, 306 + v, 4, 4, ROSE) for v in range(0, 91, 13)) + "".join(rect(127 + v, 394, 4, 4, ROSE) for v in range(0, 79, 13))
+    return f'''<svg {attributes or 'viewBox="0 0 480 500"'} role="img" aria-label="{html.escape(t["alt"])}"><style>{PICTURE_CSS}</style>
+{rect(16, 16, 196, 92, GREEN)}<text x="34" y="56" class="b">{claude}</text><text x="34" y="86" class="g">{asks}</text>
+{rect(212, 60, 44, 4, SOFT)}{glyph(RIGHT, 256, 49.5, 5, SOFT)}{rect(112, 108, 4, 34, SOFT)}
+{case(16, dev, GREEN, .6)}
+{lock(142, rules)}{lock(198, permissions)}{lock(254, guard)}
+{dots}{glyph(CROSS, 222, 383.5, 5, ROSE)}
+{rect(368, 192, 4, 98, SOFT)}{glyph(DOWN, 357.5, 290, 5, SOFT)}{rect(310, 224, 120, 38, AMBER)}<text x="370" y="249" text-anchor="middle" class="a">{review}</text>
+{case(308, prod, AMBER, 1)}
 </svg>'''
 
 
@@ -64,6 +89,9 @@ def page(lang):
         nav.append(f'<a href="#{anchor}">{step[1] + " · " if step else ""}{html.escape(name)}</a>')
         sections.append(f'<section id="{anchor}" class="band"><div class="row"><h2>{f"<b>{step[1]}</b>" if step else ""}<span>{html.escape(name)}</span></h2><div class="text">{content}</div></div></section>')
     up = "" if lang == "en" else "../"
+    other = f'{up}{"es/" if lang == "en" else ""}index.html'
+    here = ' aria-current="true"'
+    languages = "".join(f'<a lang="{code}" href="{"#top" if code == lang else other}"{here if code == lang else ""}>{code.upper()}</a>' for code in ("es", "en"))
     first = re.sub(r"\s+", " ", intro).strip()
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -72,21 +100,28 @@ def page(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(first)}">
+<meta name="theme-color" content="#0b1020">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(first)}">
 <meta property="og:type" content="article">
-<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}art/icon.png" type="image/png">
+<link rel="preload" href="{up}fonts/pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 </head>
-<body>
-<header class="band hero"><div class="row">
-<div><p class="top"><a href="{REPO}">GitHub</a><a href="{up}{"es/" if lang == "en" else ""}index.html" lang="{t["other"]}">{t["other_name"]}</a></p>
-<h1>{html.escape(title)}</h1><p class="intro">{html.escape(first)}</p>
-<p class="go"><a class="main" href="#step-1">{t["start"]}</a><a href="{REPO}">{t["code"]}</a></p></div>
-<figure>{picture(t)}</figure></div></header>
-<nav class="scroll" aria-label="{t["nav"]}">{"".join(nav)}</nav>
+<body id="top">
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="bar"><a class="brand" href="{AUTHOR}" aria-label="{t["author"]}"><img src="{up}art/icon.png" alt="" width="28" height="28">MLV</a>
+<nav aria-label="{t["nav"]}">{"".join(nav)}</nav>
+<div class="lang" role="group" aria-label="{t["language"]}">{languages}</div></header>
+<div class="band hero"><canvas id="scene" width="480" height="270" aria-hidden="true"></canvas><div class="row">
+<div><h1>{html.escape(title)}</h1><p class="intro">{html.escape(first)}</p>
+<p class="go"><a class="main" href="#step-1">{t["start"]}</a><a href="{REPO}">{t["code"]}</a></p>
+<div class="desk" aria-hidden="true"><img src="{up}art/desk.webp" alt=""></div></div>
+<figure>{picture(t)}</figure></div></div>
 <main>{"".join(sections)}</main>
-<footer class="band"><p>{t["foot"]}</p></footer>
+<footer class="band"><p>{t["foot"]} <a href="{AUTHOR}">Manuel Luján Vílchez</a>. {t["rights"]}</p></footer>
+<script src="{up}art/scene-data.js"></script>
+<script src="{up}art/scene.js"></script>
 <script>
 {{
   for (const c of document.querySelectorAll('.stack td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex].textContent;
@@ -96,6 +131,16 @@ def page(lang):
     pre.before(box); box.append(pre, b); pre.tabIndex = 0;
     b.onclick = async () => {{ await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = '{t["copied"]}'; setTimeout(() => b.textContent = '{t["copy"]}', 1600); }};
   }}
+  const nav = document.querySelector('nav'), links = [...nav.children], parts = links.map(a => document.querySelector(a.hash)), line = document.querySelector('.progress span');
+  let now = -1;
+  const follow = () => {{
+    line.style.transform = `scaleX(${{scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)}})`;
+    const n = parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35);
+    if (n === now) return;
+    links[now]?.removeAttribute('aria-current'); links[n]?.setAttribute('aria-current', 'true'); now = n;
+    if (n >= 0) nav.scrollLeft = links[n].offsetLeft - nav.offsetLeft - 40;
+  }};
+  addEventListener('scroll', follow, {{ passive: true }}); follow();
 }}
 </script>
 </body>
@@ -105,6 +150,8 @@ def page(lang):
 
 if __name__ == "__main__":
     (OUT / "es").mkdir(parents=True, exist_ok=True)
-    (OUT / "index.html").write_text(page("en"), encoding="utf-8", newline="\n")
-    (OUT / "es/index.html").write_text(page("es"), encoding="utf-8", newline="\n")
+    for lang, path in (("en", "index.html"), ("es", "es/index.html")):
+        (OUT / path).write_text(page(lang), encoding="utf-8", newline="\n")
+        svg = picture(TEXT[lang], 'xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="-40 -30 560 560"').replace("</style>", "</style>" + rect(-40, -30, 560, 560, "#0b1020"), 1)
+        (ROOT / f"images/overview-{lang}.svg").write_text(svg + "\n", encoding="utf-8", newline="\n")
     print("Built", OUT)

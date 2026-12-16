@@ -46,4 +46,4 @@ python fabric_check.py ruta/a/los/elementos
 
 ¿Has visto un error, o Fabric ha cambiado? Abre una issue, sin datos de tu empresa.
 
-Licencia MIT. Proyecto independiente, sin relación con Microsoft ni Anthropic.
+Licencia MIT, salvo el pixel art y la letra pixel de `site/public`, que son de Manuel Luján Vílchez. Proyecto independiente, sin relación con Microsoft ni Anthropic.
