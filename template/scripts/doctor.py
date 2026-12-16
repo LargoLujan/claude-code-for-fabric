@@ -68,5 +68,5 @@ call = lambda text: run(*command, input=json.dumps({"tool_name": "Bash", "tool_i
 report(call(f"fab rm {names[1]}.Workspace/any.Notebook -f") == 2, "It blocks a delete in production", "Run the command in .claude/settings.json by hand and read the error.")
 report(call(f"fab ls {names[1]}.Workspace") == 0, "It lets you read production", "Check fabric.config.json.")
 
-print(f"\n{failed} things to fix" if failed else "\nReady")
+print(f"\n{failed} {'thing' if failed == 1 else 'things'} to fix" if failed else "\nReady")
 sys.exit(1 if failed else 0)
