@@ -46,4 +46,4 @@ python fabric_check.py path/to/items
 
 Found a mistake, or Fabric changed? Open an issue, without company data.
 
-MIT license, except the pixel art and the pixel font in `site/public`, which belong to Manuel Luján Vílchez. Independent project, not affiliated with Microsoft or Anthropic.
+MIT license, except the pixel art and the pixel font in `site/public`, which come from the author's website. Independent project, not affiliated with Microsoft or Anthropic.

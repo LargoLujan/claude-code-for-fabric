@@ -3,7 +3,7 @@
 (function () {
   const here = document.currentScript.src;
   const canvas = document.getElementById("scene");
-  const D = window.ESCENA_DATOS;
+  const D = window.SCENE_DATA;
   if (!canvas || !D) return;
   const ctx = canvas.getContext("2d");
   ctx.imageSmoothingEnabled = false;
@@ -13,11 +13,11 @@
   let last = 0;
 
   const pipes = [];
-  for (let i = 0; i < D.tuberias.length; i += 2) pipes.push([D.tuberias[i], D.tuberias[i + 1]]);
+  for (let i = 0; i < D.pipes.length; i += 2) pipes.push([D.pipes[i], D.pipes[i + 1]]);
   const lights = [];
-  for (let i = 0; i < D.ventanas.length; i += 2) lights.push([D.ventanas[i], D.ventanas[i + 1]]);
+  for (let i = 0; i < D.windows.length; i += 2) lights.push([D.windows[i], D.windows[i + 1]]);
   const stars = [];
-  for (let i = 0; i < D.estrellas.length; i += 2) stars.push([D.estrellas[i], D.estrellas[i + 1], Math.random() * 6.28]);
+  for (let i = 0; i < D.stars.length; i += 2) stars.push([D.stars[i], D.stars[i + 1], Math.random() * 6.28]);
   // Windows flicker by groups: one house, several windows close together
   const house = lights.map(([x, y]) => Math.floor(x / 14) * 7 + Math.floor(y / 20));
 
