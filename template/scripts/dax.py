@@ -54,7 +54,7 @@ def main(model, query, refresh):
     rows = power_bi(f"{base}/executeQueries", {"queries": [{"query": query}], "serializerSettings": {"includeNulls": True}})["results"][0]["tables"][0]["rows"]
     for row in rows[:20]:
         print(" | ".join(f"{name.split('[')[-1].rstrip(']')}: {value}" for name, value in row.items()))
-    print(f"({len(rows)} rows)" if len(rows) <= 20 else f"(first 20 of {len(rows)} rows)")
+    print(f"({len(rows)} {'row' if len(rows) == 1 else 'rows'})" if len(rows) <= 20 else f"(first 20 of {len(rows)} rows)")
 
 
 if __name__ == "__main__":

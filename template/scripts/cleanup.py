@@ -35,7 +35,7 @@ def main(delete, call=fab):
     if not ok:
         sys.exit(listing)
     items = temporary(listing, prefix)
-    print(f"{len(items)} temporary items in {workspace}:", *items, sep="\n  ")
+    print(f"{len(items)} temporary {'item' if len(items) == 1 else 'items'} in {workspace}:", *items, sep="\n  ")
     failed = []
     for item in items if delete else []:
         ok, message = call("rm", f"{workspace}.Workspace/{item}", "-f")

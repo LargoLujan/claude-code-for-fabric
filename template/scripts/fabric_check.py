@@ -149,5 +149,5 @@ if __name__ == "__main__":
     for path, line, message in result:
         print(f"{path.as_posix()}:{line}: {message}")
     problems = [message for _, _, message in result if not message.startswith("note:")]
-    print(f"{len(problems)} problems found" if problems else "No problems found")
+    print(f"{len(problems)} problem{'s' if len(problems) > 1 else ''} found" if problems else "No problems found")
     sys.exit(1 if problems else 0)
