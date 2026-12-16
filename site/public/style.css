@@ -32,7 +32,7 @@ nav a{flex:none;padding:6px 10px;color:var(--soft);text-decoration:none;font-siz
 @keyframes desk{to{transform:translateX(-100%)}}
 figure{margin:0}svg{display:block;width:100%;max-width:500px;margin:auto}
 main .band:nth-child(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}main .band+.band{border-top:2px solid var(--line)}
-code{font:.9em/1.5 var(--mono);overflow-wrap:anywhere}
+code{font:.9em/1.5 var(--mono);font-variant-ligatures:none;overflow-wrap:anywhere}
 :not(pre)>code{background:var(--panel2);color:var(--ink);padding:.1em .4em}
 .code{position:relative;margin:18px 0}pre{margin:0;overflow-x:auto;background:#060a14;color:var(--ink);border:2px solid var(--line);padding:54px 18px 18px;clip-path:var(--step)}pre code{overflow-wrap:normal;font-size:15px}
 .code button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border:0;background:var(--green);color:#06281a;box-shadow:0 3px 0 var(--shade);font:700 14px var(--body);cursor:pointer}.code button:hover{background:#5ae5ab}
