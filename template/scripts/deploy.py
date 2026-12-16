@@ -15,6 +15,12 @@ if environment not in ("development", "production"):
     sys.exit(__doc__)
 if environment == "production" and os.environ.get("GITHUB_ACTIONS") != "true":
     sys.exit("Production is published only from the deployment workflow in GitHub Actions.")
+if environment == "production":
+    prefix = config.get("test_prefix") or "tmp_"
+    names = [json.loads(p.read_text(encoding="utf-8-sig"))["metadata"]["displayName"] for p in (root / "fabric").rglob(".platform")]
+    temporary = sorted(name for name in names if name.startswith(prefix))
+    if temporary:
+        sys.exit(f"Nothing was published. Temporary items in fabric/: {', '.join(temporary)}. Rename the ones that stay and delete the rest.")
 
 from azure.identity import AzureCliCredential  # imported here so the checks above need no packages
 from fabric_cicd import FabricWorkspace, publish_all_items

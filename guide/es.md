@@ -229,7 +229,7 @@ python scripts/cleanup.py --delete
 1. Trabaja en una rama. De eso se encarga `/ship`.
 2. El pull request ejecuta `fabric_check.py`. Si encuentra un problema, no pasa.
 3. Una persona lo revisa y lo fusiona.
-4. Producción se publica desde GitHub, con el flujo **Deploy to production**. `deploy.py` se niega a publicar en producción desde tu ordenador.
+4. Producción se publica desde GitHub, con el flujo **Deploy to production**. `deploy.py` se niega a publicar en producción desde tu ordenador. También se para si algún elemento de `fabric/` sigue empezando por `tmp_`: cambia el nombre a los que se quedan y borra el resto.
 
 Los valores que cambian entre workspaces, como el identificador de un lakehouse, van en `fabric/parameter.yml`. Se sustituyen al publicar, y los ficheros de Git se quedan igual.
 

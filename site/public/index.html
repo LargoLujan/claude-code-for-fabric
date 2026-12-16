@@ -268,7 +268,7 @@ python scripts/cleanup.py --delete
 <li>Work on a branch. <code>/ship</code> takes care of it.</li>
 <li>The pull request runs <code>fabric_check.py</code>. If it finds a problem, it does not pass.</li>
 <li>A person reviews and merges.</li>
-<li>Production is published from GitHub, with the <strong>Deploy to production</strong> workflow. <code>deploy.py</code> refuses to publish to production from your computer.</li>
+<li>Production is published from GitHub, with the <strong>Deploy to production</strong> workflow. <code>deploy.py</code> refuses to publish to production from your computer. It also stops if an item in <code>fabric/</code> still starts with <code>tmp_</code>: rename the ones that stay and delete the rest.</li>
 </ol>
 <p>Values that change between workspaces, such as a lakehouse id, go in <code>fabric/parameter.yml</code>. They are replaced while publishing, and the files in Git stay the same.</p>
 <blockquote>
