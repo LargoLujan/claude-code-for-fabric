@@ -23,6 +23,6 @@ table Loans
 		mode: import
 		source =
 				let
-				    Source = #table(type table [LoanId = Int64.Type, Branch = text, IsLate = logical], {{1, "North", true}, {2, "North", false}, {3, "South", true}, {4, "South", false}, {5, "South", false}})
+				    Source = #table(type table [LoanId = Int64.Type, Branch = text, IsLate = logical], {{1, "North", true}, {2, "North", false}, {3, "South", true}, {4, "South", false}})
 				in
 				    Source

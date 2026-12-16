@@ -153,7 +153,7 @@ El modelo del ejemplo ya está en tu workspace si hiciste el paso 5. Hazle una p
 python scripts/dax.py "tmp_library_model" "EVALUATE { [Total Loans] }" --refresh
 ```
 
-Responde `Value: 5`. Ahora pídele a Claude una medida nueva:
+Responde `Value: 4`, los mismos cuatro préstamos del paso 5. Ahora pídele a Claude una medida nueva:
 
 ```text
 /new-measure Tasa de retraso: parte de los préstamos devueltos después de la fecha límite, en el modelo de la biblioteca

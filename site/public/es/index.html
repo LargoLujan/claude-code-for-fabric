@@ -154,7 +154,7 @@ python scripts/deploy.py development
 <p>Debería ver que el pipeline no arrancaría y esperar a que elijas qué arreglar.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>Primera medida para analistas</span></h2><div class="text"><p>El modelo del ejemplo ya está en tu workspace si hiciste el paso 5. Hazle una pregunta:</p>
 <pre><code class="language-powershell">python scripts/dax.py &quot;tmp_library_model&quot; &quot;EVALUATE { [Total Loans] }&quot; --refresh
 </code></pre>
-<p>Responde <code>Value: 5</code>. Ahora pídele a Claude una medida nueva:</p>
+<p>Responde <code>Value: 4</code>, los mismos cuatro préstamos del paso 5. Ahora pídele a Claude una medida nueva:</p>
 <pre><code class="language-text">/new-measure Tasa de retraso: parte de los préstamos devueltos después de la fecha límite, en el modelo de la biblioteca
 </code></pre>
 <p>Claude te enseña el nombre, el DAX, el formato y una frase que dice qué cuenta la medida y qué deja fuera. No escribe nada hasta que digas que sí. Después te ofrece probarla en desarrollo y compararla con el mismo número calculado de otra manera.</p>

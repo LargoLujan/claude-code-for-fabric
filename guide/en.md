@@ -153,7 +153,7 @@ The example model is already in your workspace if you did step 5. Ask it a quest
 python scripts/dax.py "tmp_library_model" "EVALUATE { [Total Loans] }" --refresh
 ```
 
-It answers `Value: 5`. Now ask Claude for a new measure:
+It answers `Value: 4`, the same four loans as in step 5. Now ask Claude for a new measure:
 
 ```text
 /new-measure Late rate: share of loans returned after the due date, in the library model

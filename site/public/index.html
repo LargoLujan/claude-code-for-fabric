@@ -154,7 +154,7 @@ python scripts/deploy.py development
 <p>It should find that the pipeline would not start, and wait for you to choose what to fix.</p></div></div></section><section id="step-6" class="band"><div class="row"><h2><b>6</b><span>First measure for analysts</span></h2><div class="text"><p>The example model is already in your workspace if you did step 5. Ask it a question:</p>
 <pre><code class="language-powershell">python scripts/dax.py &quot;tmp_library_model&quot; &quot;EVALUATE { [Total Loans] }&quot; --refresh
 </code></pre>
-<p>It answers <code>Value: 5</code>. Now ask Claude for a new measure:</p>
+<p>It answers <code>Value: 4</code>, the same four loans as in step 5. Now ask Claude for a new measure:</p>
 <pre><code class="language-text">/new-measure Late rate: share of loans returned after the due date, in the library model
 </code></pre>
 <p>Claude shows you the name, the DAX, the format and one sentence saying what the measure counts and what it leaves out. Nothing is written until you say yes. Then it offers to test the measure in development and compare it with the same number worked out another way.</p>
