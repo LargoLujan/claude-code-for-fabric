@@ -13,16 +13,20 @@ OUT = ROOT / "site/public"
 REPO = "https://github.com/LargoLujan/claude-code-for-fabric"
 AUTHOR = "https://manuellujanvilchez.onrender.com/"
 WEB = AUTHOR + "claude-code-fabric/"  # where site/public is published
+# The videos live next to the published site, in videos/, so that cloning this repository stays small
+YOUTUBE = {"en": "https://youtu.be/p4UhOStCVsI", "es": "https://youtu.be/5Cag3zm50Ak"}
 # Only its own files: no inline scripts or styles, no other servers
-POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'"
 GREEN, AMBER, BLUE, ROSE, LINE, SOFT = "#3ddc97", "#ffcc4d", "#7cb8ff", "#ff8fa3", "#4a5f96", "#b8c3dc"
 TEXT = {
     "en": dict(start="Start with step 1", code="See the code", copy="Copy", copied="Copied", nav="Steps", author="Website of Manuel Luján Vílchez", language="Language",
                pic=["Claude", "asks you first", "Development", "Production", "Rules", "Permissions", "Guard", "Review"],
+               video="Watch it first", length="Three and a half minutes, from installing the tools to reviewing a change. The voice is mine, generated with AI.", youtube="Watch it on YouTube",
                alt="Claude changes the development workspace, asking first. Three locks, rules, permissions and a guard, keep it out of production, which only changes after a person reviews the work.",
                foot="Made by", rights="MIT license, except the pixel art and the pixel font. Not affiliated with Microsoft or Anthropic."),
     "es": dict(start="Empezar por el paso 1", code="Ver el código", copy="Copiar", copied="Copiado", nav="Pasos", author="Web de Manuel Luján Vílchez", language="Idioma",
                pic=["Claude", "pregunta antes", "Desarrollo", "Producción", "Normas", "Permisos", "Guardián", "Revisión"],
+               video="Míralo en vídeo", length="Tres minutos y medio, desde instalar las herramientas hasta revisar un cambio. La voz es la mía, generada con IA.", youtube="Verlo en YouTube",
                alt="Claude cambia el workspace de desarrollo y pregunta antes. Tres cierres, normas, permisos y un guardián, lo dejan fuera de producción, que solo cambia cuando una persona revisa el trabajo.",
                foot="Hecho por", rights="Licencia MIT, salvo el pixel art y la letra pixel. Sin relación con Microsoft ni Anthropic."),
 }
@@ -95,6 +99,10 @@ def page(lang):
     other = f'{up}{"es/" if lang == "en" else ""}index.html'
     here = ' aria-current="true"'
     languages = "".join(f'<a lang="{code}" href="{"#top" if code == lang else other}"{here if code == lang else ""}>{code.upper()}</a>' for code in ("es", "en"))
+    media = f"{up}../videos/claude-code-for-fabric-{lang}"
+    video = f'''<div class="band video"><div class="row"><div><h2><span>{t["video"]}</span></h2><p>{t["length"]}</p>{f'<p><a href="{YOUTUBE[lang]}">{t["youtube"]}</a></p>' if YOUTUBE[lang] else ""}</div>
+<video controls playsinline preload="none" width="1920" height="1080" poster="{up}art/video-{lang}.webp"><source src="{media}.mp4" type="video/mp4"><track kind="captions" srclang="{lang}" label="{"English" if lang == "en" else "Español"}" src="{media}.vtt"></video></div></div>
+'''
     first = re.sub(r"\s+", " ", intro).strip()
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -129,7 +137,7 @@ def page(lang):
 <p class="go"><a class="main" href="#step-1">{t["start"]}</a><a href="{REPO}">{t["code"]}</a></p>
 <div class="desk" aria-hidden="true"><img src="{up}art/desk.webp" alt=""></div></div>
 <figure>{picture(t)}</figure></div></div>
-<main>{"".join(sections)}</main>
+{video}<main>{"".join(sections)}</main>
 <footer class="band"><p>{t["foot"]} <a href="{AUTHOR}">Manuel Luján Vílchez</a>. {t["rights"]}</p></footer>
 <script src="{up}art/scene-data.js"></script>
 <script src="{up}art/scene.js"></script>
